@@ -16,7 +16,7 @@ public:
 
   bool bodiesHaveCollided() const;
   const Vector2D<double> &avgVelocityBeforeCollision() const;
-  double separationVelocityOfBodies() const;
+  double approachVelocityOfBodies() const;
 
   void incrementTime(double timeDeltaSeconds);
   MapState &mapState();

@@ -31,8 +31,8 @@ const Vector2D<double> &SimulationDomain::avgVelocityBeforeCollision() const {
   return collisionSim_->avgVelBeforeCollision();
 }
 
-double SimulationDomain::separationVelocityOfBodies() const {
-  return collisionSim_->separationVelocity();
+double SimulationDomain::approachVelocityOfBodies() const {
+  return collisionSim_->approachVelocity();
 }
 
 void SimulationDomain::incrementTime(double timeDeltaSeconds) {

@@ -65,6 +65,6 @@ const Vector2D<double> &CollisionSimulator::avgVelBeforeCollision() const {
 
 bool CollisionSimulator::collisionOccured() const { return collisionDetected_; }
 
-double CollisionSimulator::separationVelocity() const {
-  return separationVelocity_;
+double CollisionSimulator::approachVelocity() const {
+  return -1.0 * separationVelocity_;
 }

@@ -12,7 +12,7 @@ public:
   void detectAndSimulateCollision();
   const Vector2D<double> &avgVelBeforeCollision() const;
   bool collisionOccured() const;
-  double separationVelocity() const;
+  double approachVelocity() const;
 
 private:
   ElasticBody &bodyA_;

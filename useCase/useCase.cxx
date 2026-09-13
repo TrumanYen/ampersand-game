@@ -14,6 +14,7 @@ UseCase::UseCase(SimulationDomain &domain)
           *friendlyAmpersand_, *enemyAmpersand_, domain_.mapState())),
       shrapnelManager_(
           std::make_unique<ShrapnelManager>(domain.elasticBodyRegistry())) {}
+
 UseCase::~UseCase() = default;
 
 const Ampersand &UseCase::friendlyAmpersand() const {
@@ -48,7 +49,7 @@ void UseCase::incrementTime(double timeSeconds) {
   if (domain_.bodiesHaveCollided()) {
     shrapnelManager_->createShrapnelPieces(
         friendlyAmpersand_->currentPosition(),
-        -1.0 * domain_.separationVelocityOfBodies(),
+        domain_.approachVelocityOfBodies(),
         domain_.avgVelocityBeforeCollision());
   }
 }
