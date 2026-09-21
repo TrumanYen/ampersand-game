@@ -1,7 +1,7 @@
 #pragma once
 
-#include <toolkit/vector2d_fwd.h>
 #include <memory>
+#include <toolkit/vector2d_fwd.h>
 #include <vector>
 
 class Ampersand;
@@ -19,6 +19,7 @@ public:
   const Ampersand &enemyAmpersand() const;
   double mapWidthMeters() const;
   void putTheShrapnelInTheBag(std::vector<Vector2D<double>> &theBag) const;
+  double remainingHealthPercent() const;
 
   void commandFriendlyThrusterState(ThrusterState state);
   void setNewAspectRatio(double heightToWidthRatio);
@@ -30,4 +31,5 @@ private:
   std::unique_ptr<Ampersand> enemyAmpersand_;
   std::unique_ptr<EnemyPilot> enemyPilot_;
   std::unique_ptr<ShrapnelManager> shrapnelManager_;
+  double remainingHealthPercent_;
 };

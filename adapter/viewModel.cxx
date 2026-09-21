@@ -1,5 +1,6 @@
 #include <adapter/viewModel.h>
 
+#include <adapter/healthBarViewModel.h>
 #include <adapter/tuiCell.h>
 #include <algorithm>
 #include <toolkit/vector2d.h>
@@ -9,7 +10,8 @@
 
 ViewModel::ViewModel(UseCase &useCase)
     : maxXChars_(0), maxYChars_(0), simToTerminalScaleX_(0.0),
-      simToTerminalScaleY_(0.0), useCase_(useCase) {}
+      simToTerminalScaleY_(0.0), useCase_(useCase),
+      healthBarViewModel_(std::make_unique<HealthBarViewModel>(useCase)) {}
 
 ViewModel::~ViewModel() = default;
 
@@ -23,6 +25,10 @@ std::vector<TuiCell> ViewModel::cellsToRender() const {
   return cells;
 }
 
+const HealthBarViewModel &ViewModel::healthBarViewModel() const {
+  return *healthBarViewModel_;
+}
+
 void ViewModel::updateTerminalDimensions(int numCharsX, int numCharsY) {
   maxXChars_ = numCharsX - 1;
   maxYChars_ = numCharsY - 1;
@@ -32,11 +38,13 @@ void ViewModel::updateTerminalDimensions(int numCharsX, int numCharsY) {
   simToTerminalScaleX_ =
       static_cast<double>(numCharsX) / useCase_.mapWidthMeters();
   simToTerminalScaleY_ = 0.5 * simToTerminalScaleX_;
+  healthBarViewModel_->dimensionsChanged(Vector2D<int>(numCharsX, numCharsY));
 }
 
 void ViewModel::incrementTimeMs(int milliseconds) {
   double timeDeltaSeconds = 1e-3 * static_cast<double>(milliseconds);
   useCase_.incrementTime(timeDeltaSeconds);
+  healthBarViewModel_->refreshHealthLevel();
 }
 
 void ViewModel::setThrusterState(ThrusterState state) {

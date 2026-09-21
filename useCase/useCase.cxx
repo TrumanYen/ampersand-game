@@ -6,6 +6,11 @@
 #include <useCase/enemyPilot.h>
 #include <useCase/shrapnelManager.h>
 
+namespace {
+const double INITIAL_HEALTH_PERCENT = 100.0;
+const double COLLISION_VEL_TO_DAMAGE_PERCENT_SCALE = 1.0;
+
+} // namespace
 UseCase::UseCase(SimulationDomain &domain)
     : domain_(domain),
       friendlyAmpersand_(std::make_unique<Ampersand>(domain.collidableBodyA())),
@@ -13,7 +18,8 @@ UseCase::UseCase(SimulationDomain &domain)
       enemyPilot_(std::make_unique<EnemyPilot>(
           *friendlyAmpersand_, *enemyAmpersand_, domain_.mapState())),
       shrapnelManager_(
-          std::make_unique<ShrapnelManager>(domain.elasticBodyRegistry())) {}
+          std::make_unique<ShrapnelManager>(domain.elasticBodyRegistry())),
+      remainingHealthPercent_(INITIAL_HEALTH_PERCENT) {}
 
 UseCase::~UseCase() = default;
 
@@ -30,6 +36,10 @@ double UseCase::mapWidthMeters() const {
 void UseCase::putTheShrapnelInTheBag(
     std::vector<Vector2D<double>> &theBag) const {
   shrapnelManager_->putTheShrapnelInTheBag(theBag);
+}
+
+double UseCase::remainingHealthPercent() const {
+  return remainingHealthPercent_;
 }
 
 void UseCase::commandFriendlyThrusterState(ThrusterState state) {
@@ -51,5 +61,7 @@ void UseCase::incrementTime(double timeSeconds) {
         friendlyAmpersand_->currentPosition(),
         domain_.approachVelocityOfBodies(),
         domain_.avgVelocityBeforeCollision());
+    remainingHealthPercent_ -= (COLLISION_VEL_TO_DAMAGE_PERCENT_SCALE *
+                                domain_.approachVelocityOfBodies());
   }
 }

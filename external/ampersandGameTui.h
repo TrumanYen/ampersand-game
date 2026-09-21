@@ -2,11 +2,11 @@
 
 #include <memory>
 #include <ncurses.h>
-#include <utility>
 
 class NcursesStyleManager;
 enum class ThrusterState;
 class ViewModel;
+class TuiWindow;
 
 class AmpersandGameTui {
 public:
@@ -24,4 +24,6 @@ private:
   int lastCharReadFromBuffer_;
 
   std::unique_ptr<NcursesStyleManager> styles_;
+  const TuiWindow &healthBarWindowState_;
+  WINDOW *healthBarWindow_;
 };

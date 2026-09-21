@@ -14,6 +14,8 @@ NcursesStyleManager::NcursesStyleManager() {
   colorToStyleMap_[TuiColor::Blue] = COLOR_PAIR(3);
   init_pair(4, COLOR_WHITE, -1);
   colorToStyleMap_[TuiColor::White] = COLOR_PAIR(4);
+  init_pair(5, COLOR_BLACK, COLOR_YELLOW);
+  colorToStyleMap_[TuiColor::BlackOnYellow] = COLOR_PAIR(5);
 }
 
 NcursesStyleManager::~NcursesStyleManager() = default;

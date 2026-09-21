@@ -1,7 +1,8 @@
 #pragma once
 
-#include <toolkit/vector2d_fwd.h>
+#include <memory>
 #include <ncurses.h>
+#include <toolkit/vector2d_fwd.h>
 #include <vector>
 
 class Ampersand;
@@ -9,6 +10,7 @@ class UseCase;
 enum class ThrusterState;
 struct TuiCell;
 enum class TuiColor;
+class HealthBarViewModel;
 
 class ViewModel {
 public:
@@ -17,6 +19,7 @@ public:
   ~ViewModel();
 
   std::vector<TuiCell> cellsToRender() const;
+  const HealthBarViewModel &healthBarViewModel() const;
 
   void updateTerminalDimensions(int numCharsX, int numCharsY);
   void incrementTimeMs(int milliseconds);
@@ -38,4 +41,5 @@ private:
   double simToTerminalScaleY_;
 
   UseCase &useCase_;
+  std::unique_ptr<HealthBarViewModel> healthBarViewModel_;
 };

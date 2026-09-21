@@ -1,5 +1,7 @@
 #include <external/ampersandGameTui.h>
 
+#include <adapter/healthBarViewModel.h>
+#include <adapter/tuiWindow.h>
 #include <adapter/viewModel.h>
 #include <chrono>
 #include <external/ncursesStyleManager.h>
@@ -14,7 +16,10 @@ const int FRAMES_PER_KEYPRESS_READ = TARGET_FPS / TARGET_KEYPRESS_CAPTURE_FREQ;
 } // namespace
 
 AmpersandGameTui::AmpersandGameTui(ViewModel &viewModel)
-    : viewModel_(viewModel) {
+    : viewModel_(viewModel),
+      healthBarWindowState_(
+          viewModel.healthBarViewModel().currentHealthBarWindow()),
+      healthBarWindow_(nullptr) {
   initscr();
   nodelay(stdscr, TRUE);
   noecho();
@@ -24,13 +29,22 @@ AmpersandGameTui::AmpersandGameTui(ViewModel &viewModel)
   running_ = false;
 }
 
-AmpersandGameTui::~AmpersandGameTui() {}
+AmpersandGameTui::~AmpersandGameTui() {
+  if (healthBarWindow_ != nullptr) {
+    delwin(healthBarWindow_);
+  }
+  endwin();
+}
 
 void AmpersandGameTui::run() {
   viewModel_.updateTerminalDimensions(COLS, LINES);
   running_ = true;
   int framesSinceLastProcessedKeypresses = 0;
 
+  healthBarWindow_ = newwin(0, 0, 0, 0);
+  const Vector2D<int> &healthBarDimensions = healthBarWindowState_.dimensions();
+  const Vector2D<int> &healthBarStartLocation =
+      healthBarWindowState_.topLeftCorner();
   while (running_) {
     // Should switch over to actually measuring key pressed and release events,
     // because this logic relies on the OS's key repeat rate being faster than
@@ -42,19 +56,29 @@ void AmpersandGameTui::run() {
       framesSinceLastProcessedKeypresses++;
     }
     viewModel_.incrementTimeMs(FRAME_PERIOD_MS);
+    werase(healthBarWindow_);
     erase();
 
+    mvwin(healthBarWindow_, healthBarStartLocation.y, healthBarStartLocation.x);
+    wresize(healthBarWindow_, healthBarDimensions.y, healthBarDimensions.x);
+    box(healthBarWindow_, 0, 0);
+    mvwprintw(healthBarWindow_, healthBarWindowState_.title().location().y,
+              healthBarWindowState_.title().location().x,
+              healthBarWindowState_.title().string());
+    for (const TuiCell &cell : healthBarWindowState_.cells()) {
+      mvwaddch(healthBarWindow_, cell.location.y, cell.location.x,
+               cell.character | styles_->styleWithColor(cell.color));
+    }
     for (const TuiCell &cell : viewModel_.cellsToRender()) {
       mvaddch(cell.location.y, cell.location.x,
               cell.character | styles_->styleWithColor(cell.color));
     }
 
     refresh();
+    wrefresh(healthBarWindow_);
     // Quick and dirty timing loop.  Should thread properly later
     std::this_thread::sleep_for(std::chrono::milliseconds(FRAME_PERIOD_MS));
   }
-
-  endwin();
 }
 void AmpersandGameTui::handleKeyPresses() {
   // There may be many read from the buffer.  We should process all of them.
