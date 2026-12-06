@@ -26,4 +26,5 @@ private:
 
   std::unique_ptr<NcursesStyleManager> styles_;
   std::unique_ptr<HealthBarTui> healthBar_;
+  std::unique_ptr<HealthBarTui> timerTui_;
 };

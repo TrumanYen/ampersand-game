@@ -1,5 +1,6 @@
 #pragma once
 
+#include <chrono>
 #include <memory>
 #include <toolkit/vector2d_fwd.h>
 #include <vector>
@@ -21,6 +22,7 @@ public:
   void putTheShrapnelInTheBag(std::vector<Vector2D<double>> &theBag) const;
   double remainingHealthPercent() const;
   bool isAlive() const;
+  std::chrono::system_clock::duration timeSinceGameStart() const;
 
   void commandFriendlyThrusterState(ThrusterState state);
   void setNewAspectRatio(double heightToWidthRatio);
@@ -33,4 +35,5 @@ private:
   std::unique_ptr<EnemyPilot> enemyPilot_;
   std::unique_ptr<ShrapnelManager> shrapnelManager_;
   double remainingHealthPercent_;
+  std::chrono::time_point<std::chrono::system_clock> gameStartTime_;
 };

@@ -1,3 +1,4 @@
+#include <chrono>
 #include <useCase/useCase.h>
 
 #include <domain/mapState.h>
@@ -19,7 +20,8 @@ UseCase::UseCase(SimulationDomain &domain)
           *friendlyAmpersand_, *enemyAmpersand_, domain_.mapState())),
       shrapnelManager_(
           std::make_unique<ShrapnelManager>(domain.elasticBodyRegistry())),
-      remainingHealthPercent_(INITIAL_HEALTH_PERCENT) {}
+      remainingHealthPercent_(INITIAL_HEALTH_PERCENT),
+      gameStartTime_(std::chrono::system_clock::now()) {}
 
 UseCase::~UseCase() = default;
 
@@ -43,6 +45,10 @@ double UseCase::remainingHealthPercent() const {
 }
 
 bool UseCase::isAlive() const { return remainingHealthPercent_ > 0.0; }
+
+std::chrono::system_clock::duration UseCase::timeSinceGameStart() const {
+  return std::chrono::system_clock::now() - gameStartTime_;
+}
 
 void UseCase::commandFriendlyThrusterState(ThrusterState state) {
   friendlyAmpersand_->setThrusterState(state);

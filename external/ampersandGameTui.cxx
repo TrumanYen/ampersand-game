@@ -26,12 +26,15 @@ AmpersandGameTui::AmpersandGameTui(ViewModel &viewModel)
   styles_ = std::make_unique<NcursesStyleManager>();
   healthBar_ = std::make_unique<HealthBarTui>(
       viewModel_.healthBarViewModel().currentHealthBarWindow(), *styles_);
+  timerTui_ = std::make_unique<HealthBarTui>(
+      viewModel_.healthBarViewModel().timerWindow(), *styles_);
 
   running_ = false;
 }
 
 AmpersandGameTui::~AmpersandGameTui() {
   healthBar_->stop();
+  timerTui_->stop();
   endwin();
 }
 
@@ -60,6 +63,7 @@ void AmpersandGameTui::run() {
 
     wnoutrefresh(stdscr);
     healthBar_->refresh();
+    timerTui_->refresh();
     doupdate();
     // Quick and dirty timing loop.  Should thread properly later
     std::this_thread::sleep_for(std::chrono::milliseconds(FRAME_PERIOD_MS));

@@ -47,6 +47,7 @@ void ViewModel::incrementTimeMs(int milliseconds) {
   double timeDeltaSeconds = 1e-3 * static_cast<double>(milliseconds);
   useCase_.incrementTime(timeDeltaSeconds);
   healthBarViewModel_->refreshHealthLevel();
+  healthBarViewModel_->refreshTimer();
 }
 
 void ViewModel::setThrusterState(ThrusterState state) {
