@@ -18,8 +18,6 @@ void WindowTui::refresh() {
   mvwin(window_, startLocation_.y, startLocation_.x);
   wresize(window_, dimensions_.y, dimensions_.x);
   box(window_, 0, 0);
-  // TODO: make title just one of the tui strings so we don't have to repeat
-  // this
   mvwprintw(window_, windowState_.title().location().y,
             windowState_.title().location().x, windowState_.title().string());
   for (const TuiCell &cell : windowState_.cells()) {
