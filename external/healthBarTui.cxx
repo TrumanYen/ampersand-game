@@ -1,9 +1,9 @@
 #include <adapter/tuiCell.h>
-#include <adapter/tuiWindow.h>
+#include <adapter/tuiWindowState.h>
 #include <external/healthBarTui.h>
 #include <external/ncursesStyleManager.h>
 
-HealthBarTui::HealthBarTui(const TuiWindow &windowState,
+HealthBarTui::HealthBarTui(const TuiWindowState &windowState,
                            NcursesStyleManager &styles)
     : windowState_(windowState), styles_(styles),
       healthBarDimensions_(windowState.dimensions()),

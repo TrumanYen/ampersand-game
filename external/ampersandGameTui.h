@@ -6,7 +6,6 @@
 class NcursesStyleManager;
 enum class ThrusterState;
 class ViewModel;
-class TuiWindow;
 class HealthBarTui;
 
 class AmpersandGameTui {

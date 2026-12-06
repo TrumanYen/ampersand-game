@@ -3,7 +3,7 @@
 #include <memory>
 #include <toolkit/vector2d_fwd.h>
 
-class TuiWindow;
+class TuiWindowState;
 class UseCase;
 
 // TODO: rename to status bar view model
@@ -12,8 +12,8 @@ public:
   HealthBarViewModel(const UseCase &useCase);
   ~HealthBarViewModel();
 
-  const TuiWindow &currentHealthBarWindow() const;
-  const TuiWindow &timerWindow() const;
+  const TuiWindowState &currentHealthBarWindow() const;
+  const TuiWindowState &timerWindow() const;
 
   void dimensionsChanged(const Vector2D<int> &newDimensions);
   void refreshHealthLevel();
@@ -21,7 +21,7 @@ public:
 
 private:
   const UseCase &useCase_;
-  std::unique_ptr<TuiWindow> healthBarWindow_;
-  std::unique_ptr<TuiWindow> timerWindow_;
+  std::unique_ptr<TuiWindowState> healthBarWindow_;
+  std::unique_ptr<TuiWindowState> timerWindow_;
   double percentHealthLastChecked_;
 };

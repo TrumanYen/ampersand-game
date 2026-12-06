@@ -1,7 +1,6 @@
 #include <external/ampersandGameTui.h>
 
 #include <adapter/healthBarViewModel.h>
-#include <adapter/tuiWindow.h>
 #include <adapter/viewModel.h>
 #include <chrono>
 #include <external/healthBarTui.h>

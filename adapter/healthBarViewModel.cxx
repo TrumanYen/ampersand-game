@@ -1,7 +1,7 @@
 #include <adapter/healthBarViewModel.h>
 
 #include <adapter/tuiCell.h>
-#include <adapter/tuiWindow.h>
+#include <adapter/tuiWindowState.h>
 #include <useCase/useCase.h>
 
 namespace {
@@ -18,21 +18,21 @@ const int TIMER_WINDOW_WIDTH = 7;
 } // namespace
 
 HealthBarViewModel::HealthBarViewModel(const UseCase &useCase)
-    : useCase_(useCase), healthBarWindow_(std::make_unique<TuiWindow>(
+    : useCase_(useCase), healthBarWindow_(std::make_unique<TuiWindowState>(
                              HEALTH_BAR_TITLE, Vector2D<int>(0, 0),
                              Vector2D<int>(0, STATUS_BAR_HEIGHT))),
-      timerWindow_(std::make_unique<TuiWindow>(
+      timerWindow_(std::make_unique<TuiWindowState>(
           TIMER_TITLE, Vector2D<int>(0, 0),
           Vector2D<int>(TIMER_WINDOW_WIDTH, STATUS_BAR_HEIGHT))),
       percentHealthLastChecked_(-1.0) {}
 
 HealthBarViewModel::~HealthBarViewModel() = default;
 
-const TuiWindow &HealthBarViewModel::currentHealthBarWindow() const {
+const TuiWindowState &HealthBarViewModel::currentHealthBarWindow() const {
   return *healthBarWindow_;
 }
 
-const TuiWindow &HealthBarViewModel::timerWindow() const {
+const TuiWindowState &HealthBarViewModel::timerWindow() const {
   return *timerWindow_;
 }
 

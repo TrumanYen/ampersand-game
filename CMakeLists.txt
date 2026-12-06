@@ -23,7 +23,7 @@ target_sources(${ExeName} PRIVATE
   external/healthBarTui.cxx
   external/ncursesStyleManager.cxx
   adapter/healthBarViewModel.cxx
-  adapter/tuiWindow.cxx
+  adapter/tuiWindowState.cxx
   adapter/tuiString.cxx
   adapter/viewModel.cxx
   useCase/useCase.cxx

@@ -7,12 +7,12 @@
 
 struct TuiCell;
 
-class TuiWindow {
+class TuiWindowState {
 public:
-  TuiWindow(const std::string &title, const Vector2D<int> &topLeftCorner,
-            const Vector2D<int> &dimensions);
+  TuiWindowState(const std::string &title, const Vector2D<int> &topLeftCorner,
+                 const Vector2D<int> &dimensions);
 
-  ~TuiWindow();
+  ~TuiWindowState();
 
   const std::vector<TuiCell> &cells() const;
   const std::vector<TuiString> &textContent() const;

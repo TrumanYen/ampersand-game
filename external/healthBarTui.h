@@ -5,19 +5,21 @@
 #include <ncurses.h>
 #include <toolkit/vector2d_fwd.h>
 
-class TuiWindow;
+class TuiWindowState;
 class NcursesStyleManager;
 
+// TODO: rename to something more generic.. There's no health bar concepts in
+// here
 class HealthBarTui {
 public:
-  HealthBarTui(const TuiWindow &windowState, NcursesStyleManager &styles);
+  HealthBarTui(const TuiWindowState &windowState, NcursesStyleManager &styles);
   ~HealthBarTui();
 
   void refresh();
   void stop();
 
 private:
-  const TuiWindow &windowState_;
+  const TuiWindowState &windowState_;
   NcursesStyleManager &styles_;
   const Vector2D<int> &healthBarDimensions_;
   const Vector2D<int> &healthBarStartLocation_;
