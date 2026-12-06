@@ -22,7 +22,7 @@ target_sources(${ExeName} PRIVATE
   external/ampersandGameTui.cxx
   external/windowTui.cxx
   external/ncursesStyleManager.cxx
-  adapter/healthBarViewModel.cxx
+  adapter/statusBarViewModel.cxx
   adapter/tuiWindowState.cxx
   adapter/tuiString.cxx
   adapter/viewModel.cxx

@@ -1,10 +1,10 @@
 #include <external/ampersandGameTui.h>
 
-#include <adapter/healthBarViewModel.h>
+#include <adapter/statusBarViewModel.h>
 #include <adapter/viewModel.h>
 #include <chrono>
-#include <external/windowTui.h>
 #include <external/ncursesStyleManager.h>
+#include <external/windowTui.h>
 #include <thread>
 #include <useCase/thrusterState.h>
 
@@ -24,9 +24,9 @@ AmpersandGameTui::AmpersandGameTui(ViewModel &viewModel)
   keypad(stdscr, TRUE);
   styles_ = std::make_unique<NcursesStyleManager>();
   healthBar_ = std::make_unique<WindowTui>(
-      viewModel_.healthBarViewModel().currentHealthBarWindow(), *styles_);
+      viewModel_.statusBarViewModel().currentHealthBarWindow(), *styles_);
   timerTui_ = std::make_unique<WindowTui>(
-      viewModel_.healthBarViewModel().timerWindow(), *styles_);
+      viewModel_.statusBarViewModel().timerWindow(), *styles_);
 
   running_ = false;
 }

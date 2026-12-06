@@ -1,4 +1,4 @@
-#include <adapter/healthBarViewModel.h>
+#include <adapter/statusBarViewModel.h>
 
 #include <adapter/tuiCell.h>
 #include <adapter/tuiWindowState.h>
@@ -17,7 +17,7 @@ const std::string TIMER_TITLE = "TIME";
 const int TIMER_WINDOW_WIDTH = 7;
 } // namespace
 
-HealthBarViewModel::HealthBarViewModel(const UseCase &useCase)
+StatusBarViewModel::StatusBarViewModel(const UseCase &useCase)
     : useCase_(useCase), healthBarWindow_(std::make_unique<TuiWindowState>(
                              HEALTH_BAR_TITLE, Vector2D<int>(0, 0),
                              Vector2D<int>(0, STATUS_BAR_HEIGHT))),
@@ -26,17 +26,17 @@ HealthBarViewModel::HealthBarViewModel(const UseCase &useCase)
           Vector2D<int>(TIMER_WINDOW_WIDTH, STATUS_BAR_HEIGHT))),
       percentHealthLastChecked_(-1.0) {}
 
-HealthBarViewModel::~HealthBarViewModel() = default;
+StatusBarViewModel::~StatusBarViewModel() = default;
 
-const TuiWindowState &HealthBarViewModel::currentHealthBarWindow() const {
+const TuiWindowState &StatusBarViewModel::currentHealthBarWindow() const {
   return *healthBarWindow_;
 }
 
-const TuiWindowState &HealthBarViewModel::timerWindow() const {
+const TuiWindowState &StatusBarViewModel::timerWindow() const {
   return *timerWindow_;
 }
 
-void HealthBarViewModel::dimensionsChanged(const Vector2D<int> &newDimensions) {
+void StatusBarViewModel::dimensionsChanged(const Vector2D<int> &newDimensions) {
   healthBarWindow_->setTopLeftCorner(
       Vector2D<int>(H_PADDING_CELLS, V_PADDING_CELLS));
   int healthBarWidth = newDimensions.x - (H_PADDING_CELLS + TIMER_WINDOW_WIDTH +
@@ -49,7 +49,7 @@ void HealthBarViewModel::dimensionsChanged(const Vector2D<int> &newDimensions) {
       H_PADDING_CELLS + healthBarWidth + HORIZONTAL_GAP, V_PADDING_CELLS));
 }
 
-void HealthBarViewModel::refreshHealthLevel() {
+void StatusBarViewModel::refreshHealthLevel() {
   int maxHealthNumCells = healthBarWindow_->dimensions().x - 2;
   double updatedPercentageHealth = useCase_.remainingHealthPercent();
   if (updatedPercentageHealth != percentHealthLastChecked_) {
@@ -64,7 +64,7 @@ void HealthBarViewModel::refreshHealthLevel() {
     healthBarWindow_->setCells(cells);
   }
 }
-void HealthBarViewModel::refreshTimer() {
+void StatusBarViewModel::refreshTimer() {
   std::string formattedTime =
       std::format("{:%M:%S}", std::chrono::duration_cast<std::chrono::seconds>(
                                   useCase_.timeSinceGameStart()));

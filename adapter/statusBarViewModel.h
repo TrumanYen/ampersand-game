@@ -6,11 +6,10 @@
 class TuiWindowState;
 class UseCase;
 
-// TODO: rename to status bar view model
-class HealthBarViewModel {
+class StatusBarViewModel {
 public:
-  HealthBarViewModel(const UseCase &useCase);
-  ~HealthBarViewModel();
+  StatusBarViewModel(const UseCase &useCase);
+  ~StatusBarViewModel();
 
   const TuiWindowState &currentHealthBarWindow() const;
   const TuiWindowState &timerWindow() const;

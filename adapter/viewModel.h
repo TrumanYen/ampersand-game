@@ -10,7 +10,7 @@ class UseCase;
 enum class ThrusterState;
 struct TuiCell;
 enum class TuiColor;
-class HealthBarViewModel;
+class StatusBarViewModel;
 
 class ViewModel {
 public:
@@ -19,7 +19,7 @@ public:
   ~ViewModel();
 
   std::vector<TuiCell> cellsToRender() const;
-  const HealthBarViewModel &healthBarViewModel() const;
+  const StatusBarViewModel &statusBarViewModel() const;
   bool shouldContinueRunning() const;
 
   void updateTerminalDimensions(int numCharsX, int numCharsY);
@@ -42,5 +42,5 @@ private:
   double simToTerminalScaleY_;
 
   UseCase &useCase_;
-  std::unique_ptr<HealthBarViewModel> healthBarViewModel_;
+  std::unique_ptr<StatusBarViewModel> statusBarViewModel_;
 };
