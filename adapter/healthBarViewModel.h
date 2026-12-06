@@ -19,4 +19,5 @@ public:
 private:
   const UseCase &useCase_;
   std::unique_ptr<TuiWindow> window_;
+  double percentHealthLastChecked_;
 };

@@ -17,7 +17,8 @@ const TuiColor HEALTH_COLOR = TuiColor::BlackOnYellow;
 HealthBarViewModel::HealthBarViewModel(const UseCase &useCase)
     : useCase_(useCase),
       window_(std::make_unique<TuiWindow>(HEALTH_BAR_TITLE, Vector2D<int>(0, 0),
-                                          Vector2D<int>(0, 0))) {}
+                                          Vector2D<int>(0, 0))),
+      percentHealthLastChecked_(-1.0) {}
 
 HealthBarViewModel::~HealthBarViewModel() = default;
 
@@ -36,13 +37,17 @@ void HealthBarViewModel::dimensionsChanged(const Vector2D<int> &newDimensions) {
 }
 
 void HealthBarViewModel::refreshHealthLevel() {
-  // TODO: see if refresh required
   int maxHealthNumCells = window_->dimensions().x - 2;
-  int numCellsToFill =
-      useCase_.remainingHealthPercent() * 0.01 * maxHealthNumCells;
-  std::vector<TuiCell> cells;
-  for (int i = 1; i <= numCellsToFill; i++) {
-    cells.emplace_back(' ', HEALTH_COLOR, Vector2D<int>(i, 1));
+  double updatedPercentageHealth = useCase_.remainingHealthPercent();
+  if (updatedPercentageHealth != percentHealthLastChecked_) {
+    percentHealthLastChecked_ = updatedPercentageHealth;
+
+    int numCellsToFill =
+        useCase_.remainingHealthPercent() * 0.01 * maxHealthNumCells;
+    std::vector<TuiCell> cells;
+    for (int i = 1; i <= numCellsToFill; i++) {
+      cells.emplace_back(' ', HEALTH_COLOR, Vector2D<int>(i, 1));
+    }
+    window_->setCells(cells);
   }
-  window_->setCells(cells);
 }
