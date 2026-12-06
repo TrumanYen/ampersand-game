@@ -1,0 +1,25 @@
+#pragma once
+
+#include "external/ncursesStyleManager.h"
+#include "toolkit/vector2d.h"
+#include <ncurses.h>
+#include <toolkit/vector2d_fwd.h>
+
+class TuiWindowState;
+class NcursesStyleManager;
+
+class WindowTui {
+public:
+  WindowTui(const TuiWindowState &windowState, NcursesStyleManager &styles);
+  ~WindowTui();
+
+  void refresh();
+  void stop();
+
+private:
+  const TuiWindowState &windowState_;
+  NcursesStyleManager &styles_;
+  const Vector2D<int> &dimensions_;
+  const Vector2D<int> &startLocation_;
+  WINDOW *window_;
+};

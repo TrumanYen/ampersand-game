@@ -3,7 +3,7 @@
 #include <adapter/healthBarViewModel.h>
 #include <adapter/viewModel.h>
 #include <chrono>
-#include <external/healthBarTui.h>
+#include <external/windowTui.h>
 #include <external/ncursesStyleManager.h>
 #include <thread>
 #include <useCase/thrusterState.h>
@@ -23,9 +23,9 @@ AmpersandGameTui::AmpersandGameTui(ViewModel &viewModel)
   curs_set(0);
   keypad(stdscr, TRUE);
   styles_ = std::make_unique<NcursesStyleManager>();
-  healthBar_ = std::make_unique<HealthBarTui>(
+  healthBar_ = std::make_unique<WindowTui>(
       viewModel_.healthBarViewModel().currentHealthBarWindow(), *styles_);
-  timerTui_ = std::make_unique<HealthBarTui>(
+  timerTui_ = std::make_unique<WindowTui>(
       viewModel_.healthBarViewModel().timerWindow(), *styles_);
 
   running_ = false;

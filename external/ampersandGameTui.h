@@ -6,7 +6,7 @@
 class NcursesStyleManager;
 enum class ThrusterState;
 class ViewModel;
-class HealthBarTui;
+class WindowTui;
 
 class AmpersandGameTui {
 public:
@@ -24,6 +24,6 @@ private:
   int lastCharReadFromBuffer_;
 
   std::unique_ptr<NcursesStyleManager> styles_;
-  std::unique_ptr<HealthBarTui> healthBar_;
-  std::unique_ptr<HealthBarTui> timerTui_;
+  std::unique_ptr<WindowTui> healthBar_;
+  std::unique_ptr<WindowTui> timerTui_;
 };
