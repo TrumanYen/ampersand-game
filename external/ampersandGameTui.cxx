@@ -74,8 +74,9 @@ void AmpersandGameTui::run() {
               cell.character | styles_->styleWithColor(cell.color));
     }
 
-    refresh();
-    wrefresh(healthBarWindow_);
+    wnoutrefresh(stdscr);
+    wnoutrefresh(healthBarWindow_);
+    doupdate();
     // Quick and dirty timing loop.  Should thread properly later
     std::this_thread::sleep_for(std::chrono::milliseconds(FRAME_PERIOD_MS));
   }
