@@ -16,6 +16,10 @@ TuiWindow::~TuiWindow() = default;
 
 const std::vector<TuiCell> &TuiWindow::cells() const { return cells_; }
 
+const std::vector<TuiString> &TuiWindow::textContent() const {
+  return textContent_;
+}
+
 const TuiString &TuiWindow::title() const { return title_; }
 
 const Vector2D<int> &TuiWindow::topLeftCorner() const { return topLeftCorner_; }
@@ -23,6 +27,10 @@ const Vector2D<int> &TuiWindow::topLeftCorner() const { return topLeftCorner_; }
 const Vector2D<int> &TuiWindow::dimensions() const { return dimensions_; }
 
 void TuiWindow::setCells(const std::vector<TuiCell> &cells) { cells_ = cells; }
+
+void TuiWindow::setTextContent(const std::vector<TuiString> &text) {
+  textContent_ = text;
+}
 
 void TuiWindow::setTopLeftCorner(const Vector2D<int> &topLeft) {
   topLeftCorner_ = topLeft;
