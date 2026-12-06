@@ -20,6 +20,7 @@ target_sources(${ExeName} PRIVATE
   main.cxx
   ampersandGameContainer.cxx
   external/ampersandGameTui.cxx
+  external/healthBarTui.cxx
   external/ncursesStyleManager.cxx
   adapter/healthBarViewModel.cxx
   adapter/tuiWindow.cxx
