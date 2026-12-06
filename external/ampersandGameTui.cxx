@@ -40,7 +40,7 @@ void AmpersandGameTui::run() {
   running_ = true;
   int framesSinceLastProcessedKeypresses = 0;
 
-  while (running_) {
+  while (running_ && viewModel_.shouldContinueRunning()) {
     // Should switch over to actually measuring key pressed and release events,
     // because this logic relies on the OS's key repeat rate being faster than
     // the FPS. This is why we're only processing keypresses every 6 frames

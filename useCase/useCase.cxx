@@ -42,6 +42,8 @@ double UseCase::remainingHealthPercent() const {
   return remainingHealthPercent_;
 }
 
+bool UseCase::isAlive() const { return remainingHealthPercent_ > 0.0; }
+
 void UseCase::commandFriendlyThrusterState(ThrusterState state) {
   friendlyAmpersand_->setThrusterState(state);
 }

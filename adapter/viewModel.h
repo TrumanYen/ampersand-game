@@ -20,6 +20,7 @@ public:
 
   std::vector<TuiCell> cellsToRender() const;
   const HealthBarViewModel &healthBarViewModel() const;
+  bool shouldContinueRunning() const;
 
   void updateTerminalDimensions(int numCharsX, int numCharsY);
   void incrementTimeMs(int milliseconds);

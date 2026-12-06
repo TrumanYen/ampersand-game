@@ -29,6 +29,8 @@ const HealthBarViewModel &ViewModel::healthBarViewModel() const {
   return *healthBarViewModel_;
 }
 
+bool ViewModel::shouldContinueRunning() const { return useCase_.isAlive(); }
+
 void ViewModel::updateTerminalDimensions(int numCharsX, int numCharsY) {
   maxXChars_ = numCharsX - 1;
   maxYChars_ = numCharsY - 1;

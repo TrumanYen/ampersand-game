@@ -20,6 +20,7 @@ public:
   double mapWidthMeters() const;
   void putTheShrapnelInTheBag(std::vector<Vector2D<double>> &theBag) const;
   double remainingHealthPercent() const;
+  bool isAlive() const;
 
   void commandFriendlyThrusterState(ThrusterState state);
   void setNewAspectRatio(double heightToWidthRatio);
