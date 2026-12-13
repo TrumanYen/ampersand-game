@@ -1,0 +1,25 @@
+#include <pageManager.h>
+
+#include <ampersandGameContainer.h>
+#include <external/ampersandGameTui.h>
+#include <external/ncursesStyleManager.h>
+#include <gameOverContainer.h>
+#include <gameOverTui.h>
+#include <ncurses.h>
+
+PageManager::PageManager() {
+  initscr();
+  noecho();
+  curs_set(0);
+  keypad(stdscr, TRUE);
+  styles_ = std::make_unique<NcursesStyleManager>();
+}
+
+PageManager::~PageManager() { endwin(); }
+
+void PageManager::run() {
+  AmpersandGameContainer gameContainer(*styles_);
+  gameContainer.presenter().run();
+  GameOverContainer gameOverContainer(*styles_);
+  gameOverContainer.presenter().run();
+}

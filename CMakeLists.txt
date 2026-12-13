@@ -19,6 +19,10 @@ target_sources(${ExeName} PRIVATE
 
   main.cxx
   ampersandGameContainer.cxx
+  pageManager.cxx
+  gameOverContainer.cxx
+  gameOverTui.cxx
+  gameOverViewModel.cxx
   external/ampersandGameTui.cxx
   external/windowTui.cxx
   external/ncursesStyleManager.cxx

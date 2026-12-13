@@ -2,14 +2,16 @@
 
 #include <memory>
 
+// TODO: relocate to an ampersand game folder
 class SimulationDomain;
 class AmpersandGameTui;
 class UseCase;
 class ViewModel;
+class NcursesStyleManager;
 
 class AmpersandGameContainer {
 public:
-  AmpersandGameContainer();
+  AmpersandGameContainer(NcursesStyleManager &styles);
   ~AmpersandGameContainer();
 
   AmpersandGameTui &presenter();

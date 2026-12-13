@@ -15,27 +15,19 @@ const int TARGET_KEYPRESS_CAPTURE_FREQ = 10;
 const int FRAMES_PER_KEYPRESS_READ = TARGET_FPS / TARGET_KEYPRESS_CAPTURE_FREQ;
 } // namespace
 
-AmpersandGameTui::AmpersandGameTui(ViewModel &viewModel)
-    : viewModel_(viewModel) {
-  initscr();
+AmpersandGameTui::AmpersandGameTui(ViewModel &viewModel,
+                                   NcursesStyleManager &styles)
+    : viewModel_(viewModel), styles_(styles) {
   nodelay(stdscr, TRUE);
-  noecho();
-  curs_set(0);
-  keypad(stdscr, TRUE);
-  styles_ = std::make_unique<NcursesStyleManager>();
   healthBar_ = std::make_unique<WindowTui>(
-      viewModel_.statusBarViewModel().currentHealthBarWindow(), *styles_);
+      viewModel_.statusBarViewModel().currentHealthBarWindow(), styles_);
   timerTui_ = std::make_unique<WindowTui>(
-      viewModel_.statusBarViewModel().timerWindow(), *styles_);
+      viewModel_.statusBarViewModel().timerWindow(), styles_);
 
   running_ = false;
 }
 
-AmpersandGameTui::~AmpersandGameTui() {
-  healthBar_->stop();
-  timerTui_->stop();
-  endwin();
-}
+AmpersandGameTui::~AmpersandGameTui() = default;
 
 void AmpersandGameTui::run() {
   viewModel_.updateTerminalDimensions(COLS, LINES);
@@ -57,7 +49,7 @@ void AmpersandGameTui::run() {
 
     for (const TuiCell &cell : viewModel_.cellsToRender()) {
       mvaddch(cell.location.y, cell.location.x,
-              cell.character | styles_->styleWithColor(cell.color));
+              cell.character | styles_.styleWithColor(cell.color));
     }
 
     wnoutrefresh(stdscr);
@@ -67,6 +59,10 @@ void AmpersandGameTui::run() {
     // Quick and dirty timing loop.  Should thread properly later
     std::this_thread::sleep_for(std::chrono::milliseconds(FRAME_PERIOD_MS));
   }
+
+  healthBar_->stop();
+  timerTui_->stop();
+  erase();
 }
 void AmpersandGameTui::handleKeyPresses() {
   // There may be many read from the buffer.  We should process all of them.

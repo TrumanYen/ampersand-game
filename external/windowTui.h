@@ -5,6 +5,7 @@
 #include <ncurses.h>
 #include <toolkit/vector2d_fwd.h>
 
+// TODO: split this and the ncurses style manager out into a tuitoolkit folder
 class TuiWindowState;
 class NcursesStyleManager;
 

@@ -1,8 +1,7 @@
-#include <ampersandGameContainer.h>
 #include <chrono>
-#include <external/ampersandGameTui.h>
 #include <filesystem>
 #include <format>
+#include <pageManager.h>
 #include <toolkit/logger.h>
 
 std::string getTimestampedLogPath() {
@@ -15,7 +14,7 @@ int main() {
   std::filesystem::path logPath = logDir / (getTimestampedLogPath() + ".log");
   std::filesystem::create_directories(logDir);
   Logger::getInstance().initLog(logPath);
-  AmpersandGameContainer container;
-  container.presenter().run();
+  PageManager pageManager;
+  pageManager.run();
   return 0;
 }
