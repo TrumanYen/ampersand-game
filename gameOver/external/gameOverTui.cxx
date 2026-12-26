@@ -1,7 +1,7 @@
-#include <gameOverTui.h>
+#include <gameOver/external/gameOverTui.h>
 
 #include <external/windowTui.h>
-#include <gameOverViewModel.h>
+#include <gameOver/adapter/gameOverViewModel.h>
 #include <ncurses.h>
 
 GameOverTui::GameOverTui(NcursesStyleManager &styles,

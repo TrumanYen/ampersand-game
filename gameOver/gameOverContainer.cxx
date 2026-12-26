@@ -1,6 +1,6 @@
-#include <gameOverContainer.h>
-#include <gameOverTui.h>
-#include <gameOverViewModel.h>
+#include <gameOver/adapter/gameOverViewModel.h>
+#include <gameOver/external/gameOverTui.h>
+#include <gameOver/gameOverContainer.h>
 
 GameOverContainer::GameOverContainer(NcursesStyleManager &styles)
     : viewModel_(std::make_unique<GameOverViewModel>()),

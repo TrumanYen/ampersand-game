@@ -1,4 +1,4 @@
-#include <gameOverViewModel.h>
+#include <gameOver/adapter/gameOverViewModel.h>
 
 #include <adapter/tuiString.h>
 #include <adapter/tuiWindowState.h>

@@ -3,8 +3,8 @@
 #include <ampersandGameContainer.h>
 #include <external/ampersandGameTui.h>
 #include <external/ncursesStyleManager.h>
-#include <gameOverContainer.h>
-#include <gameOverTui.h>
+#include <gameOver/external/gameOverTui.h>
+#include <gameOver/gameOverContainer.h>
 #include <ncurses.h>
 
 PageManager::PageManager() {
