@@ -1,6 +1,6 @@
 #pragma once
 
-#include "external/ncursesStyleManager.h"
+#include "gameplay/external/ncursesStyleManager.h"
 #include "toolkit/vector2d.h"
 #include <ncurses.h>
 #include <toolkit/vector2d_fwd.h>

@@ -1,8 +1,8 @@
+#include <gameplay/useCase/shrapnelManager.h>
 #include <random>
-#include <useCase/shrapnelManager.h>
 
-#include <domain/elasticBody.h>
-#include <domain/elasticBodyRegistry.h>
+#include <gameplay/domain/elasticBody.h>
+#include <gameplay/domain/elasticBodyRegistry.h>
 #include <toolkit/vector2d.h>
 
 namespace {

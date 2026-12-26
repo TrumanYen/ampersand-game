@@ -1,4 +1,4 @@
-#include <domain/mapState.h>
+#include <gameplay/domain/mapState.h>
 
 namespace {
 const double MAP_WIDTH_M = 10.0;

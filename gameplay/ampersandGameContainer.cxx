@@ -1,9 +1,9 @@
-#include <ampersandGameContainer.h>
+#include <gameplay/ampersandGameContainer.h>
 
-#include <adapter/viewModel.h>
-#include <domain/simulationDomain.h>
-#include <external/ampersandGameTui.h>
-#include <useCase/useCase.h>
+#include <gameplay/adapter/viewModel.h>
+#include <gameplay/domain/simulationDomain.h>
+#include <gameplay/external/ampersandGameTui.h>
+#include <gameplay/useCase/useCase.h>
 
 AmpersandGameContainer::AmpersandGameContainer(NcursesStyleManager &styles)
     : simulationDomain_(std::make_unique<SimulationDomain>()),

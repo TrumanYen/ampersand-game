@@ -1,7 +1,7 @@
-#include <adapter/tuiCell.h>
-#include <adapter/tuiWindowState.h>
-#include <external/ncursesStyleManager.h>
-#include <external/windowTui.h>
+#include <gameplay/adapter/tuiCell.h>
+#include <gameplay/adapter/tuiWindowState.h>
+#include <gameplay/external/ncursesStyleManager.h>
+#include <gameplay/external/windowTui.h>
 
 WindowTui::WindowTui(const TuiWindowState &windowState,
                      NcursesStyleManager &styles)

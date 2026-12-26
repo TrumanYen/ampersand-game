@@ -1,9 +1,9 @@
-#include <domain/simulationDomain.h>
+#include <gameplay/domain/simulationDomain.h>
 
-#include <domain/collisionSimulator.h>
-#include <domain/elasticBody.h>
-#include <domain/elasticBodyRegistry.h>
-#include <domain/mapState.h>
+#include <gameplay/domain/collisionSimulator.h>
+#include <gameplay/domain/elasticBody.h>
+#include <gameplay/domain/elasticBodyRegistry.h>
+#include <gameplay/domain/mapState.h>
 #include <memory>
 
 namespace {

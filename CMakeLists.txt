@@ -18,27 +18,27 @@ set_target_properties(${ExeName} PROPERTIES
 target_sources(${ExeName} PRIVATE
 
   main.cxx
-  ampersandGameContainer.cxx
+  gameplay/ampersandGameContainer.cxx
   pageManager.cxx
   gameOver/gameOverContainer.cxx
   gameOver/external/gameOverTui.cxx
   gameOver/adapter/gameOverViewModel.cxx
-  external/ampersandGameTui.cxx
-  external/windowTui.cxx
-  external/ncursesStyleManager.cxx
-  adapter/statusBarViewModel.cxx
-  adapter/tuiWindowState.cxx
-  adapter/tuiString.cxx
-  adapter/viewModel.cxx
-  useCase/useCase.cxx
-  useCase/ampersand.cxx
-  useCase/enemyPilot.cxx
-  useCase/shrapnelManager.cxx
-  domain/mapState.cxx
-  domain/simulationDomain.cxx
-  domain/elasticBody.cxx
-  domain/elasticBodyRegistry.cxx
-  domain/collisionSimulator.cxx
+  gameplay/external/ampersandGameTui.cxx
+  gameplay/external/windowTui.cxx
+  gameplay/external/ncursesStyleManager.cxx
+  gameplay/adapter/statusBarViewModel.cxx
+  gameplay/adapter/tuiWindowState.cxx
+  gameplay/adapter/tuiString.cxx
+  gameplay/adapter/viewModel.cxx
+  gameplay/useCase/useCase.cxx
+  gameplay/useCase/ampersand.cxx
+  gameplay/useCase/enemyPilot.cxx
+  gameplay/useCase/shrapnelManager.cxx
+  gameplay/domain/mapState.cxx
+  gameplay/domain/simulationDomain.cxx
+  gameplay/domain/elasticBody.cxx
+  gameplay/domain/elasticBodyRegistry.cxx
+  gameplay/domain/collisionSimulator.cxx
   toolkit/logger.cxx
 )
 

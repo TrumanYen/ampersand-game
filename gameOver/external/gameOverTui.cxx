@@ -1,6 +1,6 @@
 #include <gameOver/external/gameOverTui.h>
 
-#include <external/windowTui.h>
+#include <gameplay/external/windowTui.h>
 #include <gameOver/adapter/gameOverViewModel.h>
 #include <ncurses.h>
 

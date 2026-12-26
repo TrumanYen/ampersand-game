@@ -1,12 +1,12 @@
-#include <adapter/viewModel.h>
+#include <gameplay/adapter/viewModel.h>
 
-#include <adapter/statusBarViewModel.h>
-#include <adapter/tuiCell.h>
+#include <gameplay/adapter/statusBarViewModel.h>
+#include <gameplay/adapter/tuiCell.h>
 #include <algorithm>
 #include <toolkit/vector2d.h>
-#include <useCase/ampersand.h>
-#include <useCase/thrusterState.h>
-#include <useCase/useCase.h>
+#include <gameplay/useCase/ampersand.h>
+#include <gameplay/useCase/thrusterState.h>
+#include <gameplay/useCase/useCase.h>
 
 ViewModel::ViewModel(UseCase &useCase)
     : maxXChars_(0), maxYChars_(0), simToTerminalScaleX_(0.0),

@@ -1,7 +1,7 @@
-#include <domain/elasticBody.h>
+#include <gameplay/domain/elasticBody.h>
 
 #include <algorithm>
-#include <domain/mapState.h>
+#include <gameplay/domain/mapState.h>
 
 namespace {
 const double TERMINAL_VELOCITY = 20.0;

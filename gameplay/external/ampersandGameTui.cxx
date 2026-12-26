@@ -1,12 +1,12 @@
-#include <external/ampersandGameTui.h>
+#include <gameplay/external/ampersandGameTui.h>
 
-#include <adapter/statusBarViewModel.h>
-#include <adapter/viewModel.h>
+#include <gameplay/adapter/statusBarViewModel.h>
+#include <gameplay/adapter/viewModel.h>
 #include <chrono>
-#include <external/ncursesStyleManager.h>
-#include <external/windowTui.h>
+#include <gameplay/external/ncursesStyleManager.h>
+#include <gameplay/external/windowTui.h>
 #include <thread>
-#include <useCase/thrusterState.h>
+#include <gameplay/useCase/thrusterState.h>
 
 namespace {
 const int TARGET_FPS = 60;

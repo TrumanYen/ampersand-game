@@ -1,7 +1,7 @@
-#include <useCase/ampersand.h>
+#include <gameplay/useCase/ampersand.h>
 
-#include <domain/elasticBody.h>
-#include <useCase/thrusterState.h>
+#include <gameplay/domain/elasticBody.h>
+#include <gameplay/useCase/thrusterState.h>
 
 namespace {
 const double THRUSTER_ACCEL_MPSS = 15.0;

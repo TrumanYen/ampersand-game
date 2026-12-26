@@ -2,7 +2,7 @@
 
 #include <ncurses.h>
 
-#include <adapter/tuiCell.h>
+#include <gameplay/adapter/tuiCell.h>
 #include <map>
 
 class NcursesStyleManager {

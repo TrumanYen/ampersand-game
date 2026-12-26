@@ -1,11 +1,11 @@
 #include <chrono>
-#include <useCase/useCase.h>
+#include <gameplay/useCase/useCase.h>
 
-#include <domain/mapState.h>
-#include <domain/simulationDomain.h>
-#include <useCase/ampersand.h>
-#include <useCase/enemyPilot.h>
-#include <useCase/shrapnelManager.h>
+#include <gameplay/domain/mapState.h>
+#include <gameplay/domain/simulationDomain.h>
+#include <gameplay/useCase/ampersand.h>
+#include <gameplay/useCase/enemyPilot.h>
+#include <gameplay/useCase/shrapnelManager.h>
 
 namespace {
 const double INITIAL_HEALTH_PERCENT = 100.0;

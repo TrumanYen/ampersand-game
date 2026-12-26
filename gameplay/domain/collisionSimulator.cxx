@@ -1,6 +1,6 @@
-#include <domain/collisionSimulator.h>
+#include <gameplay/domain/collisionSimulator.h>
 
-#include <domain/elasticBody.h>
+#include <gameplay/domain/elasticBody.h>
 #include <limits>
 
 namespace {

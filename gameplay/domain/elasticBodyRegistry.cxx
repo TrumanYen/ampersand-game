@@ -1,5 +1,5 @@
-#include <domain/elasticBody.h>
-#include <domain/elasticBodyRegistry.h>
+#include <gameplay/domain/elasticBody.h>
+#include <gameplay/domain/elasticBodyRegistry.h>
 
 ElasticBodyRegistry::ElasticBodyRegistry(const MapState &mapState)
     : mapState_(mapState), nextAvailableId_(0) {}

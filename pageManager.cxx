@@ -1,8 +1,8 @@
 #include <pageManager.h>
 
-#include <ampersandGameContainer.h>
-#include <external/ampersandGameTui.h>
-#include <external/ncursesStyleManager.h>
+#include <gameplay/ampersandGameContainer.h>
+#include <gameplay/external/ampersandGameTui.h>
+#include <gameplay/external/ncursesStyleManager.h>
 #include <gameOver/external/gameOverTui.h>
 #include <gameOver/gameOverContainer.h>
 #include <ncurses.h>

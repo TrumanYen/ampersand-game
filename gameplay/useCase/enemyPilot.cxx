@@ -1,9 +1,9 @@
-#include <useCase/enemyPilot.h>
+#include <gameplay/useCase/enemyPilot.h>
 
 #include <cmath>
-#include <domain/mapState.h>
-#include <useCase/ampersand.h>
-#include <useCase/thrusterState.h>
+#include <gameplay/domain/mapState.h>
+#include <gameplay/useCase/ampersand.h>
+#include <gameplay/useCase/thrusterState.h>
 
 namespace {
 const double POSITIVE_DELTA_ERROR_CUTOFF = 3.0;

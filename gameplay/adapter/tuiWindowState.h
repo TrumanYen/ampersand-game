@@ -1,6 +1,6 @@
 #pragma once
 
-#include <adapter/tuiString.h>
+#include <gameplay/adapter/tuiString.h>
 #include <string>
 #include <toolkit/vector2d.h>
 #include <vector>

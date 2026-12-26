@@ -1,6 +1,6 @@
 #pragma once
 
-#include <adapter/tuiColor.h>
+#include <gameplay/adapter/tuiColor.h>
 #include <toolkit/vector2d.h>
 
 struct TuiCell {

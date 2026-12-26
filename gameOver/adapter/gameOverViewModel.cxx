@@ -1,7 +1,7 @@
 #include <gameOver/adapter/gameOverViewModel.h>
 
-#include <adapter/tuiString.h>
-#include <adapter/tuiWindowState.h>
+#include <gameplay/adapter/tuiString.h>
+#include <gameplay/adapter/tuiWindowState.h>
 
 namespace {
 std::string GAME_OVER_TITLE = "GAME OVER";
