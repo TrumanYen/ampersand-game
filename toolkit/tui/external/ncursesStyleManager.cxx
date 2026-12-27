@@ -1,4 +1,4 @@
-#include <gameplay/external/ncursesStyleManager.h>
+#include <toolkit/tui/external/ncursesStyleManager.h>
 
 #include <ncurses.h>
 

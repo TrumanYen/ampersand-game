@@ -3,7 +3,7 @@
 #include <memory>
 #include <unordered_map>
 
-#include <toolkit/vector2d_fwd.h>
+#include <toolkit/core/domain/vector2d_fwd.h>
 
 class ElasticBody;
 class MapState;

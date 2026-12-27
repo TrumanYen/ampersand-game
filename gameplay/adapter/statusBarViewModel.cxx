@@ -1,7 +1,7 @@
 #include <gameplay/adapter/statusBarViewModel.h>
 
-#include <gameplay/adapter/tuiCell.h>
-#include <gameplay/adapter/tuiWindowState.h>
+#include <toolkit/tui/adapter/tuiCell.h>
+#include <toolkit/tui/adapter/tuiWindowState.h>
 #include <gameplay/useCase/useCase.h>
 
 namespace {

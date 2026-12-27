@@ -1,6 +1,6 @@
-#include <gameplay/adapter/tuiWindowState.h>
+#include <toolkit/tui/adapter/tuiWindowState.h>
 
-#include <gameplay/adapter/tuiCell.h>
+#include <toolkit/tui/adapter/tuiCell.h>
 
 namespace {
 const TuiColor DEFAULT_TITLE_COLOR = TuiColor::White;

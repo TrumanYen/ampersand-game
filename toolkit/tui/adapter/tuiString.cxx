@@ -1,4 +1,4 @@
-#include <gameplay/adapter/tuiString.h>
+#include <toolkit/tui/adapter/tuiString.h>
 
 TuiString::TuiString(const std::string &string, TuiColor color,
                      const Vector2D<int> &location)

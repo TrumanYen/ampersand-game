@@ -2,7 +2,7 @@
 #include <filesystem>
 #include <format>
 #include <pageManager.h>
-#include <toolkit/logger.h>
+#include <toolkit/core/external/logger.h>
 
 std::string getTimestampedLogPath() {
   std::chrono::time_point now = std::chrono::system_clock::now();

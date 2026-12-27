@@ -3,7 +3,7 @@
 
 #include <gameplay/domain/elasticBody.h>
 #include <gameplay/domain/elasticBodyRegistry.h>
-#include <toolkit/vector2d.h>
+#include <toolkit/core/domain/vector2d.h>
 
 namespace {
 const int SHRAPNEL_COUNT_PER_BLAST = 5;

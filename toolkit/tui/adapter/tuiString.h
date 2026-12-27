@@ -1,8 +1,8 @@
 #pragma once
 
-#include <gameplay/adapter/tuiColor.h>
+#include <toolkit/tui/adapter/tuiColor.h>
 #include <string>
-#include <toolkit/vector2d.h>
+#include <toolkit/core/domain/vector2d.h>
 
 class TuiString {
 public:

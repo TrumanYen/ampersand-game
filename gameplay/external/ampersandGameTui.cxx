@@ -3,8 +3,8 @@
 #include <gameplay/adapter/statusBarViewModel.h>
 #include <gameplay/adapter/viewModel.h>
 #include <chrono>
-#include <gameplay/external/ncursesStyleManager.h>
-#include <gameplay/external/windowTui.h>
+#include <toolkit/tui/external/ncursesStyleManager.h>
+#include <toolkit/tui/external/windowTui.h>
 #include <thread>
 #include <gameplay/useCase/thrusterState.h>
 

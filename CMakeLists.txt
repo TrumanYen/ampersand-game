@@ -24,11 +24,7 @@ target_sources(${ExeName} PRIVATE
   gameOver/external/gameOverTui.cxx
   gameOver/adapter/gameOverViewModel.cxx
   gameplay/external/ampersandGameTui.cxx
-  gameplay/external/windowTui.cxx
-  gameplay/external/ncursesStyleManager.cxx
   gameplay/adapter/statusBarViewModel.cxx
-  gameplay/adapter/tuiWindowState.cxx
-  gameplay/adapter/tuiString.cxx
   gameplay/adapter/viewModel.cxx
   gameplay/useCase/useCase.cxx
   gameplay/useCase/ampersand.cxx
@@ -39,7 +35,11 @@ target_sources(${ExeName} PRIVATE
   gameplay/domain/elasticBody.cxx
   gameplay/domain/elasticBodyRegistry.cxx
   gameplay/domain/collisionSimulator.cxx
-  toolkit/logger.cxx
+  toolkit/core/external/logger.cxx
+  toolkit/tui/adapter/tuiWindowState.cxx
+  toolkit/tui/adapter/tuiString.cxx
+  toolkit/tui/external/windowTui.cxx
+  toolkit/tui/external/ncursesStyleManager.cxx
 )
 
 target_include_directories(${ExeName} PRIVATE 

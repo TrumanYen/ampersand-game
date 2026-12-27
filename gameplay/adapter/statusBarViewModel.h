@@ -1,7 +1,7 @@
 #pragma once
 
 #include <memory>
-#include <toolkit/vector2d_fwd.h>
+#include <toolkit/core/domain/vector2d_fwd.h>
 
 class TuiWindowState;
 class UseCase;

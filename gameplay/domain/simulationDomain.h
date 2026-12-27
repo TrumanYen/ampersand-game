@@ -2,7 +2,7 @@
 
 #include <memory>
 
-#include <toolkit/vector2d.h>
+#include <toolkit/core/domain/vector2d.h>
 
 class ElasticBody;
 class ElasticBodyRegistry;

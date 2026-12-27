@@ -5,7 +5,7 @@
 #include <random>
 #include <vector>
 
-#include <toolkit/vector2d_fwd.h>
+#include <toolkit/core/domain/vector2d_fwd.h>
 
 class ElasticBodyRegistry;
 

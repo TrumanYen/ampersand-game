@@ -1,6 +1,6 @@
 #pragma once
 
-#include <toolkit/vector2d.h>
+#include <toolkit/core/domain/vector2d.h>
 
 class ElasticBody;
 enum class ThrusterState;

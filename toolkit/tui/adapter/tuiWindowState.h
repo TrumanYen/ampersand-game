@@ -1,8 +1,8 @@
 #pragma once
 
-#include <gameplay/adapter/tuiString.h>
+#include <toolkit/tui/adapter/tuiString.h>
 #include <string>
-#include <toolkit/vector2d.h>
+#include <toolkit/core/domain/vector2d.h>
 #include <vector>
 
 struct TuiCell;

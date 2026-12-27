@@ -1,9 +1,9 @@
 #pragma once
 
-#include "gameplay/external/ncursesStyleManager.h"
-#include "toolkit/vector2d.h"
+#include <toolkit/tui/external/ncursesStyleManager.h>
 #include <ncurses.h>
-#include <toolkit/vector2d_fwd.h>
+#include <toolkit/core/domain/vector2d.h>
+#include <toolkit/core/domain/vector2d_fwd.h>
 
 // TODO: split this and the ncurses style manager out into a tuitoolkit folder
 class TuiWindowState;

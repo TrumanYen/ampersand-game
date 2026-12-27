@@ -1,9 +1,9 @@
 #include <gameplay/adapter/viewModel.h>
 
 #include <gameplay/adapter/statusBarViewModel.h>
-#include <gameplay/adapter/tuiCell.h>
+#include <toolkit/tui/adapter/tuiCell.h>
 #include <algorithm>
-#include <toolkit/vector2d.h>
+#include <toolkit/core/domain/vector2d.h>
 #include <gameplay/useCase/ampersand.h>
 #include <gameplay/useCase/thrusterState.h>
 #include <gameplay/useCase/useCase.h>
