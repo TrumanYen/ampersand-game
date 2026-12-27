@@ -58,6 +58,8 @@ void UseCase::setNewAspectRatio(double heightToWidthRatio) {
   domain_.mapState().setNewAspectRatio(heightToWidthRatio);
 }
 
+void UseCase::quit() { gameState_->quit(); }
+
 void UseCase::incrementTime(double timeSeconds) {
   enemyPilot_->update(timeSeconds);
   friendlyAmpersand_->fireThruster();

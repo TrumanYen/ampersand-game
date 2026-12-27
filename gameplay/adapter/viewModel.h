@@ -25,6 +25,7 @@ public:
   void updateTerminalDimensions(int numCharsX, int numCharsY);
   void incrementTimeMs(int milliseconds);
   void setThrusterState(ThrusterState state);
+  void quit();
 
 private:
   Vector2D<int>

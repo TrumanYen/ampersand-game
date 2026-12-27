@@ -28,6 +28,7 @@ public:
 
   void commandFriendlyThrusterState(ThrusterState state);
   void setNewAspectRatio(double heightToWidthRatio);
+  void quit();
   void incrementTime(double timeSeconds);
 
 private:

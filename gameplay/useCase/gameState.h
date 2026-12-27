@@ -19,6 +19,7 @@ public:
 
   void inflictDamage(double percentHealthDamage);
   void refreshTimeSinceStart();
+  void quit();
 
 private:
   double remainingHealthPercent_;

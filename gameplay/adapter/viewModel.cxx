@@ -57,6 +57,8 @@ void ViewModel::setThrusterState(ThrusterState state) {
   useCase_.commandFriendlyThrusterState(state);
 }
 
+void ViewModel::quit() { useCase_.quit(); }
+
 Vector2D<int> ViewModel::scaleFromMapSpaceToTerminalCoords(
     const Vector2D<double> &locMapSpace) const {
   int posXUnbounded = locMapSpace.x * simToTerminalScaleX_;

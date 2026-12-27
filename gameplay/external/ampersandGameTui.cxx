@@ -23,18 +23,15 @@ AmpersandGameTui::AmpersandGameTui(ViewModel &viewModel,
       viewModel_.statusBarViewModel().currentHealthBarWindow(), styles_);
   timerTui_ = std::make_unique<WindowTui>(
       viewModel_.statusBarViewModel().timerWindow(), styles_);
-
-  running_ = false;
 }
 
 AmpersandGameTui::~AmpersandGameTui() = default;
 
 void AmpersandGameTui::run() {
   viewModel_.updateTerminalDimensions(COLS, LINES);
-  running_ = true;
   int framesSinceLastProcessedKeypresses = 0;
 
-  while (running_ && viewModel_.shouldContinueRunning()) {
+  while (viewModel_.shouldContinueRunning()) {
     // Should switch over to actually measuring key pressed and release events,
     // because this logic relies on the OS's key repeat rate being faster than
     // the FPS. This is why we're only processing keypresses every 6 frames
@@ -84,7 +81,7 @@ void AmpersandGameTui::handleKeyPresses() {
       commandedThrusterState = ThrusterState::Up;
       break;
     case 'q':
-      running_ = false;
+      viewModel_.quit();
       break;
     case KEY_RESIZE:
       viewModel_.updateTerminalDimensions(COLS, LINES);

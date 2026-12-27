@@ -30,3 +30,5 @@ void GameState::refreshTimeSinceStart() {
     timeSinceGameStart_ = std::chrono::system_clock::now() - gameStartTime_;
   }
 }
+
+void GameState::quit() { status_ = GameStatus::Quit; }

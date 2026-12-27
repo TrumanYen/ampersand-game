@@ -21,7 +21,6 @@ private:
 
 private:
   ViewModel &viewModel_;
-  bool running_;
   int lastCharReadFromBuffer_;
 
   std::unique_ptr<WindowTui> healthBar_;
