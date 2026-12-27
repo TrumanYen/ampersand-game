@@ -63,6 +63,7 @@ void AmpersandGameTui::run() {
   healthBar_->stop();
   timerTui_->stop();
   erase();
+  refresh();
 }
 void AmpersandGameTui::handleKeyPresses() {
   // There may be many read from the buffer.  We should process all of them.
