@@ -30,6 +30,7 @@ target_sources(${ExeName} PRIVATE
   gameplay/useCase/ampersand.cxx
   gameplay/useCase/enemyPilot.cxx
   gameplay/useCase/shrapnelManager.cxx
+  gameplay/useCase/gameState.cxx
   gameplay/domain/mapState.cxx
   gameplay/domain/simulationDomain.cxx
   gameplay/domain/elasticBody.cxx

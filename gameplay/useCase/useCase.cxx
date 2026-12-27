@@ -1,11 +1,12 @@
-#include <chrono>
 #include <gameplay/useCase/useCase.h>
 
 #include <gameplay/domain/mapState.h>
 #include <gameplay/domain/simulationDomain.h>
 #include <gameplay/useCase/ampersand.h>
 #include <gameplay/useCase/enemyPilot.h>
+#include <gameplay/useCase/gameState.h>
 #include <gameplay/useCase/shrapnelManager.h>
+#include <memory>
 
 namespace {
 const double INITIAL_HEALTH_PERCENT = 100.0;
@@ -20,8 +21,7 @@ UseCase::UseCase(SimulationDomain &domain)
           *friendlyAmpersand_, *enemyAmpersand_, domain_.mapState())),
       shrapnelManager_(
           std::make_unique<ShrapnelManager>(domain.elasticBodyRegistry())),
-      remainingHealthPercent_(INITIAL_HEALTH_PERCENT),
-      gameStartTime_(std::chrono::system_clock::now()) {}
+      gameState_(std::make_unique<GameState>(INITIAL_HEALTH_PERCENT)) {}
 
 UseCase::~UseCase() = default;
 
@@ -41,14 +41,14 @@ void UseCase::putTheShrapnelInTheBag(
 }
 
 double UseCase::remainingHealthPercent() const {
-  return remainingHealthPercent_;
+  return gameState_->remainingHealthPercent();
 }
-
-bool UseCase::isAlive() const { return remainingHealthPercent_ > 0.0; }
 
 std::chrono::system_clock::duration UseCase::timeSinceGameStart() const {
-  return std::chrono::system_clock::now() - gameStartTime_;
+  return gameState_->timeSinceGameStart();
 }
+
+GameStatus UseCase::gameStatus() const { return gameState_->status(); }
 
 void UseCase::commandFriendlyThrusterState(ThrusterState state) {
   friendlyAmpersand_->setThrusterState(state);
@@ -69,7 +69,8 @@ void UseCase::incrementTime(double timeSeconds) {
         friendlyAmpersand_->currentPosition(),
         domain_.approachVelocityOfBodies(),
         domain_.avgVelocityBeforeCollision());
-    remainingHealthPercent_ -= (COLLISION_VEL_TO_DAMAGE_PERCENT_SCALE *
-                                domain_.approachVelocityOfBodies());
+    gameState_->inflictDamage(COLLISION_VEL_TO_DAMAGE_PERCENT_SCALE *
+                              domain_.approachVelocityOfBodies());
   }
+  gameState_->refreshTimeSinceStart();
 }

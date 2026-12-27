@@ -7,6 +7,8 @@
 
 class Ampersand;
 class EnemyPilot;
+class GameState;
+enum class GameStatus;
 class ShrapnelManager;
 class SimulationDomain;
 enum class ThrusterState;
@@ -21,8 +23,8 @@ public:
   double mapWidthMeters() const;
   void putTheShrapnelInTheBag(std::vector<Vector2D<double>> &theBag) const;
   double remainingHealthPercent() const;
-  bool isAlive() const;
   std::chrono::system_clock::duration timeSinceGameStart() const;
+  GameStatus gameStatus() const;
 
   void commandFriendlyThrusterState(ThrusterState state);
   void setNewAspectRatio(double heightToWidthRatio);
@@ -34,6 +36,5 @@ private:
   std::unique_ptr<Ampersand> enemyAmpersand_;
   std::unique_ptr<EnemyPilot> enemyPilot_;
   std::unique_ptr<ShrapnelManager> shrapnelManager_;
-  double remainingHealthPercent_;
-  std::chrono::time_point<std::chrono::system_clock> gameStartTime_;
+  std::unique_ptr<GameState> gameState_;
 };

@@ -3,6 +3,7 @@
 #include <algorithm>
 #include <gameplay/adapter/statusBarViewModel.h>
 #include <gameplay/useCase/ampersand.h>
+#include <gameplay/useCase/gameState.h>
 #include <gameplay/useCase/thrusterState.h>
 #include <gameplay/useCase/useCase.h>
 #include <toolkit/core/domain/vector2d.h>
@@ -29,7 +30,9 @@ const StatusBarViewModel &ViewModel::statusBarViewModel() const {
   return *statusBarViewModel_;
 }
 
-bool ViewModel::shouldContinueRunning() const { return useCase_.isAlive(); }
+bool ViewModel::shouldContinueRunning() const {
+  return useCase_.gameStatus() == GameStatus::Alive;
+}
 
 void ViewModel::updateTerminalDimensions(int numCharsX, int numCharsY) {
   maxXChars_ = numCharsX - 1;
