@@ -1,8 +1,8 @@
 #include <gameplay/adapter/statusBarViewModel.h>
 
+#include <gameplay/useCase/useCase.h>
 #include <toolkit/tui/adapter/tuiCell.h>
 #include <toolkit/tui/adapter/tuiWindowState.h>
-#include <gameplay/useCase/useCase.h>
 
 namespace {
 const int HORIZONTAL_GAP = 1;
