@@ -19,7 +19,9 @@ void WindowTui::refresh() {
   wresize(window_, dimensions_.y, dimensions_.x);
   box(window_, 0, 0);
   mvwprintw(window_, windowState_.title().location().y,
-            windowState_.title().location().x, windowState_.title().string());
+            windowState_.title().location().x, "%s",
+            windowState_.title().string());
+
   for (const TuiCell &cell : windowState_.cells()) {
     mvwaddch(window_, cell.location.y, cell.location.x,
              cell.character | styles_.styleWithColor(cell.color));
@@ -28,7 +30,7 @@ void WindowTui::refresh() {
     chtype color = styles_.styleWithColor(str.color());
 
     wattron(window_, color);
-    mvwprintw(window_, str.location().y, str.location().x, str.string());
+    mvwprintw(window_, str.location().y, str.location().x, "%s", str.string());
     wattroff(window_, color);
   }
   wnoutrefresh(window_);
