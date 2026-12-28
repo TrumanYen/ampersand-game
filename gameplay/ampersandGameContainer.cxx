@@ -14,3 +14,5 @@ AmpersandGameContainer::AmpersandGameContainer(NcursesStyleManager &styles)
 AmpersandGameContainer::~AmpersandGameContainer() = default;
 
 AmpersandGameTui &AmpersandGameContainer::presenter() { return *presenter_; }
+
+const UseCase &AmpersandGameContainer::useCase() const { return *useCase_; }

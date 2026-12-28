@@ -8,6 +8,7 @@ class AmpersandGameTui;
 class UseCase;
 class ViewModel;
 class NcursesStyleManager;
+class UseCase;
 
 class AmpersandGameContainer {
 public:
@@ -15,6 +16,7 @@ public:
   ~AmpersandGameContainer();
 
   AmpersandGameTui &presenter();
+  const UseCase &useCase() const;
 
 private:
   std::unique_ptr<SimulationDomain> simulationDomain_;

@@ -1,11 +1,13 @@
 #include <pageManager.h>
 
-#include <gameplay/ampersandGameContainer.h>
-#include <gameplay/external/ampersandGameTui.h>
-#include <toolkit/tui/external/ncursesStyleManager.h>
 #include <gameOver/external/gameOverTui.h>
 #include <gameOver/gameOverContainer.h>
+#include <gameplay/ampersandGameContainer.h>
+#include <gameplay/external/ampersandGameTui.h>
+#include <gameplay/useCase/gameState.h>
+#include <gameplay/useCase/useCase.h>
 #include <ncurses.h>
+#include <toolkit/tui/external/ncursesStyleManager.h>
 
 PageManager::PageManager() {
   initscr();
@@ -20,6 +22,9 @@ PageManager::~PageManager() { endwin(); }
 void PageManager::run() {
   AmpersandGameContainer gameContainer(*styles_);
   gameContainer.presenter().run();
-  GameOverContainer gameOverContainer(*styles_);
-  gameOverContainer.presenter().run();
+  const UseCase &useCase = gameContainer.useCase();
+  if (useCase.gameStatus() == GameStatus::Ded) {
+    GameOverContainer gameOverContainer(*styles_);
+    gameOverContainer.presenter().run();
+  }
 }
