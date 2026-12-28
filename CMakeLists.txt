@@ -23,6 +23,7 @@ target_sources(${ExeName} PRIVATE
   gameOver/gameOverContainer.cxx
   gameOver/external/gameOverTui.cxx
   gameOver/adapter/gameOverViewModel.cxx
+  gameOver/useCase/useCase.cxx
   gameplay/external/ampersandGameTui.cxx
   gameplay/adapter/statusBarViewModel.cxx
   gameplay/adapter/viewModel.cxx

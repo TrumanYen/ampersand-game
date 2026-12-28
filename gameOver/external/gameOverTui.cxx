@@ -15,13 +15,12 @@ GameOverTui::~GameOverTui() = default;
 
 void GameOverTui::run() {
   nodelay(stdscr, FALSE);
-  bool running = true;
-  while (running) {
+  while (viewModel_.shouldContinue()) {
     windowTui_->refresh();
     doupdate();
     char keypress = getch();
     if (keypress == 'q') {
-      running = false;
+      viewModel_.quit();
     }
   }
   windowTui_->stop();

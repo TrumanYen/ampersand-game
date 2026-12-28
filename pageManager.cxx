@@ -22,9 +22,7 @@ PageManager::~PageManager() { endwin(); }
 void PageManager::run() {
   gameplay::AmpersandGameContainer gameContainer(*styles_);
   gameContainer.presenter().run();
-  const gameplay::UseCase &useCase = gameContainer.useCase();
-  if (useCase.gameStatus() == gameplay::GameStatus::Ded) {
-    game_over::GameOverContainer gameOverContainer(*styles_);
-    gameOverContainer.presenter().run();
-  }
+  game_over::GameOverContainer gameOverContainer(*styles_,
+                                                 gameContainer.useCase());
+  gameOverContainer.presenter().run();
 }
