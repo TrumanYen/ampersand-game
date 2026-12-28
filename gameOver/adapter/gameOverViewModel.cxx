@@ -1,14 +1,18 @@
 #include <gameOver/adapter/gameOverViewModel.h>
 
+#include <format>
 #include <gameOver/useCase/useCase.h>
 #include <toolkit/tui/adapter/tuiString.h>
 #include <toolkit/tui/adapter/tuiWindowState.h>
+#include <vector>
 
 namespace {
 std::string GAME_OVER_TITLE = "GAME OVER";
-std::string TEXT_CONTENTS = "Press 'q' to exit";
-int WIDTH = std::max(GAME_OVER_TITLE.length(), TEXT_CONTENTS.length()) + 2;
-int HEIGHT = 3;
+std::string EXIT_INSTRUCTIONS = "Press 'q' to exit";
+// TODO: make tuiwindowstate auto-resize (currently the score will overflow if
+// it's longer than the exit instructions)
+int WIDTH = std::max(GAME_OVER_TITLE.length(), EXIT_INSTRUCTIONS.length()) + 2;
+int HEIGHT = 5;
 } // namespace
 
 namespace game_over {
@@ -16,8 +20,17 @@ GameOverViewModel::GameOverViewModel(UseCase &useCase)
     : useCase_(useCase),
       windowState_(std::make_unique<TuiWindowState>(
           GAME_OVER_TITLE, Vector2D<int>(0, 0), Vector2D<int>(WIDTH, HEIGHT))) {
-  windowState_->setTextContent(
-      {TuiString(TEXT_CONTENTS, TuiColor::Red, Vector2D<int>(1, 1))});
+  std::string timeSurvivedString = std::format(
+      "Score: {:%Mm:%Ss}", std::chrono::duration_cast<std::chrono::seconds>(
+                               useCase_.timeSurvived()));
+
+  std::vector<TuiString> text;
+  text.push_back(
+      TuiString(timeSurvivedString, TuiColor::Green, Vector2D<int>(1, 1)));
+  text.push_back(
+      TuiString(EXIT_INSTRUCTIONS, TuiColor::Red, Vector2D<int>(1, 3)));
+
+  windowState_->setTextContent(text);
 }
 
 GameOverViewModel::~GameOverViewModel() = default;
