@@ -13,6 +13,8 @@ const double INITIAL_HEALTH_PERCENT = 100.0;
 const double COLLISION_VEL_TO_DAMAGE_PERCENT_SCALE = 1.0;
 
 } // namespace
+
+namespace gameplay {
 UseCase::UseCase(SimulationDomain &domain)
     : domain_(domain),
       friendlyAmpersand_(std::make_unique<Ampersand>(domain.collidableBodyA())),
@@ -76,3 +78,4 @@ void UseCase::incrementTime(double timeSeconds) {
   }
   gameState_->refreshTimeSinceStart();
 }
+} // namespace gameplay

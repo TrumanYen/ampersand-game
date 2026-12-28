@@ -19,6 +19,7 @@ const double SHRAPNEL_ELASTICITY = 0.6;
 const double MAX_RANDOM_INVERSE = 1.0 / std::minstd_rand::max();
 } // namespace
 
+namespace gameplay {
 ShrapnelManager::ShrapnelManager(ElasticBodyRegistry &elasticBodyRegistry)
     : elasticBodyRegistry_(elasticBodyRegistry), currentTimeSeconds_(0.0),
       rng_(std::random_device{}()) {}
@@ -88,3 +89,4 @@ ShrapnelManager::generateShrapnelVelFromCollisionVel(double collisionVelocity) {
   return randomDouble(-1.0 * SHRAPNEL_VELOCITY_FACTOR * collisionVelocity,
                       SHRAPNEL_VELOCITY_FACTOR * collisionVelocity);
 }
+} // namespace gameplay

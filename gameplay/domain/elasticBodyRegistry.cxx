@@ -1,6 +1,7 @@
 #include <gameplay/domain/elasticBody.h>
 #include <gameplay/domain/elasticBodyRegistry.h>
 
+namespace gameplay {
 ElasticBodyRegistry::ElasticBodyRegistry(const MapState &mapState)
     : mapState_(mapState), nextAvailableId_(0) {}
 
@@ -32,3 +33,4 @@ void ElasticBodyRegistry::incrementTimeForAllBodies(double timeDeltaSeconds) {
     bodyPtr->incrementTime(timeDeltaSeconds);
   }
 }
+} // namespace gameplay

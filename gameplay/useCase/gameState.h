@@ -2,6 +2,7 @@
 
 #include <chrono>
 
+namespace gameplay {
 enum class GameStatus {
   Alive,
   Ded,
@@ -27,3 +28,4 @@ private:
   GameStatus status_;
   std::chrono::time_point<std::chrono::system_clock> gameStartTime_;
 };
+} // namespace gameplay

@@ -4,6 +4,7 @@
 
 #include <toolkit/core/domain/vector2d.h>
 
+namespace gameplay {
 class ElasticBody;
 class ElasticBodyRegistry;
 class MapState;
@@ -31,3 +32,4 @@ private:
   std::unique_ptr<ElasticBody> collidableBodyB_;
   std::unique_ptr<CollisionSimulator> collisionSim_;
 };
+} // namespace gameplay

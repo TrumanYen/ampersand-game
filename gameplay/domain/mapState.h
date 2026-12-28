@@ -2,6 +2,7 @@
 
 #include <toolkit/core/domain/vector2d.h>
 
+namespace gameplay {
 class MapState {
 public:
   MapState();
@@ -23,3 +24,4 @@ private:
   double floorDisplacementSinceLastFrame_;
   double floorVelocity_;
 };
+} // namespace gameplay

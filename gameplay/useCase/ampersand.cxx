@@ -7,6 +7,7 @@ namespace {
 const double THRUSTER_ACCEL_MPSS = 15.0;
 } // namespace
 
+namespace gameplay {
 Ampersand::Ampersand(ElasticBody &elasticBody)
     : elasticBody_(elasticBody), thrusterState_(ThrusterState::Off) {}
 
@@ -43,3 +44,4 @@ void Ampersand::fireThruster() {
   }
   elasticBody_.accelerate(accel);
 }
+} // namespace gameplay

@@ -1,5 +1,6 @@
 #include <gameplay/useCase/gameState.h>
 
+namespace gameplay {
 GameState::GameState(double initialHealthPercent)
     : remainingHealthPercent_(initialHealthPercent), timeSinceGameStart_(0),
       status_(GameStatus::Alive),
@@ -32,3 +33,4 @@ void GameState::refreshTimeSinceStart() {
 }
 
 void GameState::quit() { status_ = GameStatus::Quit; }
+} // namespace gameplay

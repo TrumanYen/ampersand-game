@@ -15,6 +15,7 @@ const int TARGET_KEYPRESS_CAPTURE_FREQ = 10;
 const int FRAMES_PER_KEYPRESS_READ = TARGET_FPS / TARGET_KEYPRESS_CAPTURE_FREQ;
 } // namespace
 
+namespace gameplay {
 AmpersandGameTui::AmpersandGameTui(ViewModel &viewModel,
                                    NcursesStyleManager &styles)
     : viewModel_(viewModel), styles_(styles) {
@@ -91,3 +92,4 @@ void AmpersandGameTui::handleKeyPresses() {
   } while (lastCharReadFromBuffer_ != ERR);
   viewModel_.setThrusterState(commandedThrusterState);
 }
+} // namespace gameplay

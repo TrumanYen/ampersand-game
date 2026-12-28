@@ -9,6 +9,8 @@
 namespace {
 const double AMPERSAND_ELASTICITY = 0.9;
 }
+
+namespace gameplay {
 SimulationDomain::SimulationDomain()
     : mapState_(std::make_unique<MapState>()),
       elasticBodyRegistry_(std::make_unique<ElasticBodyRegistry>(*mapState_)),
@@ -52,3 +54,4 @@ ElasticBodyRegistry &SimulationDomain::elasticBodyRegistry() {
 ElasticBody &SimulationDomain::collidableBodyA() { return *collidableBodyA_; }
 
 ElasticBody &SimulationDomain::collidableBodyB() { return *collidableBodyB_; }
+} // namespace gameplay

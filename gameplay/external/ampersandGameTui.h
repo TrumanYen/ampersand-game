@@ -4,10 +4,11 @@
 #include <ncurses.h>
 
 class NcursesStyleManager;
+class WindowTui;
+
+namespace gameplay {
 enum class ThrusterState;
 class ViewModel;
-class WindowTui;
-class NcursesStyleManager;
 
 class AmpersandGameTui {
 public:
@@ -27,3 +28,4 @@ private:
   std::unique_ptr<WindowTui> timerTui_;
   NcursesStyleManager &styles_;
 };
+} // namespace gameplay

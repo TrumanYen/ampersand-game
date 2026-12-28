@@ -11,6 +11,7 @@ const double NEGATIVE_DELTA_ERROR_CUTOFF = -1.0 * POSITIVE_DELTA_ERROR_CUTOFF;
 const double GRAVITY_BIAS = 0.4;
 } // namespace
 
+namespace gameplay {
 EnemyPilot::EnemyPilot(const Ampersand &playerAmpersand,
                        Ampersand &enemyAmpersand, const MapState &mapState)
     : playerAmpersand_(playerAmpersand), enemyAmpersand_(enemyAmpersand),
@@ -63,3 +64,4 @@ void EnemyPilot::update(double secondsElapsed) {
   }
   enemyAmpersand_.setThrusterState(thrusterState);
 }
+} // namespace gameplay

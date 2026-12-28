@@ -5,6 +5,7 @@
 
 #include <toolkit/core/domain/vector2d_fwd.h>
 
+namespace gameplay {
 class ElasticBody;
 class MapState;
 
@@ -29,3 +30,4 @@ private:
   uint64_t nextAvailableId_;
   std::unordered_map<uint64_t, std::shared_ptr<ElasticBody>> map_;
 };
+} // namespace gameplay

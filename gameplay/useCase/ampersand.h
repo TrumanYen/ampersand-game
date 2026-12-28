@@ -2,6 +2,7 @@
 
 #include <toolkit/core/domain/vector2d.h>
 
+namespace gameplay {
 class ElasticBody;
 enum class ThrusterState;
 
@@ -22,3 +23,4 @@ private:
   ElasticBody &elasticBody_;
   ThrusterState thrusterState_;
 };
+} // namespace gameplay

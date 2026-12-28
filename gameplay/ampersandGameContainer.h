@@ -2,12 +2,13 @@
 
 #include <memory>
 
-// TODO: relocate to an ampersand game folder
+class NcursesStyleManager;
+
+namespace gameplay {
 class SimulationDomain;
 class AmpersandGameTui;
 class UseCase;
 class ViewModel;
-class NcursesStyleManager;
 class UseCase;
 
 class AmpersandGameContainer {
@@ -24,3 +25,4 @@ private:
   std::unique_ptr<ViewModel> viewModel_;
   std::unique_ptr<AmpersandGameTui> presenter_;
 };
+} // namespace gameplay

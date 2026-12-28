@@ -5,11 +5,13 @@
 #include <toolkit/core/domain/vector2d_fwd.h>
 #include <vector>
 
+struct TuiCell;
+enum class TuiColor;
+
+namespace gameplay {
 class Ampersand;
 class UseCase;
 enum class ThrusterState;
-struct TuiCell;
-enum class TuiColor;
 class StatusBarViewModel;
 
 class ViewModel {
@@ -45,3 +47,4 @@ private:
   UseCase &useCase_;
   std::unique_ptr<StatusBarViewModel> statusBarViewModel_;
 };
+} // namespace gameplay

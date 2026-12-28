@@ -9,6 +9,7 @@
 #include <toolkit/core/domain/vector2d.h>
 #include <toolkit/tui/adapter/tuiCell.h>
 
+namespace gameplay {
 ViewModel::ViewModel(UseCase &useCase)
     : maxXChars_(0), maxYChars_(0), simToTerminalScaleX_(0.0),
       simToTerminalScaleY_(0.0), useCase_(useCase),
@@ -118,3 +119,4 @@ void ViewModel::addRenderableCellsForShrapnel(
                           scaleFromMapSpaceToTerminalCoords(shrapnelLoc));
   }
 }
+} // namespace gameplay

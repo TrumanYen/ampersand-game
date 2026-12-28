@@ -7,6 +7,7 @@
 
 #include <toolkit/core/domain/vector2d_fwd.h>
 
+namespace gameplay {
 class ElasticBodyRegistry;
 
 class ShrapnelManager {
@@ -31,3 +32,4 @@ private:
   std::deque<std::pair<uint64_t, double>> idToExpiryTimeQueue_;
   std::minstd_rand rng_;
 };
+} // namespace gameplay

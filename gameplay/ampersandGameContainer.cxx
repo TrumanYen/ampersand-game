@@ -5,6 +5,7 @@
 #include <gameplay/external/ampersandGameTui.h>
 #include <gameplay/useCase/useCase.h>
 
+namespace gameplay {
 AmpersandGameContainer::AmpersandGameContainer(NcursesStyleManager &styles)
     : simulationDomain_(std::make_unique<SimulationDomain>()),
       useCase_(std::make_unique<UseCase>(*simulationDomain_)),
@@ -16,3 +17,4 @@ AmpersandGameContainer::~AmpersandGameContainer() = default;
 AmpersandGameTui &AmpersandGameContainer::presenter() { return *presenter_; }
 
 const UseCase &AmpersandGameContainer::useCase() const { return *useCase_; }
+} // namespace gameplay

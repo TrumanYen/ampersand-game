@@ -11,6 +11,7 @@ const double DOUBLE_AMPERSAND_RADIUS_SQRD =
 const double COLLISION_EXPLOSION_MULTIPLIER = 3.0;
 } // namespace
 
+namespace gameplay {
 CollisionSimulator::CollisionSimulator(ElasticBody &bodyA, ElasticBody &bodyB)
     : bodyA_(bodyA), bodyB_(bodyB), avgVelBeforeCollision_(0.0, 0.0),
       collisionDetected_(false) {}
@@ -68,3 +69,4 @@ bool CollisionSimulator::collisionOccured() const { return collisionDetected_; }
 double CollisionSimulator::approachVelocity() const {
   return -1.0 * separationVelocity_;
 }
+} // namespace gameplay

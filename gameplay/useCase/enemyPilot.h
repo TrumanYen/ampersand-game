@@ -2,6 +2,7 @@
 
 #include <toolkit/core/domain/vector2d.h>
 
+namespace gameplay {
 class Ampersand;
 class MapState;
 
@@ -20,3 +21,4 @@ private:
 
   Vector2D<double> previousError_;
 };
+} // namespace gameplay

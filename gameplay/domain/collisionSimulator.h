@@ -2,6 +2,7 @@
 
 #include <toolkit/core/domain/vector2d.h>
 
+namespace gameplay {
 class ElasticBody;
 
 class CollisionSimulator {
@@ -21,3 +22,4 @@ private:
   bool collisionDetected_;
   double separationVelocity_;
 };
+} // namespace gameplay

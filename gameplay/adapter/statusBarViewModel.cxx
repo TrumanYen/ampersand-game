@@ -17,6 +17,7 @@ const std::string TIMER_TITLE = "TIME";
 const int TIMER_WINDOW_WIDTH = 7;
 } // namespace
 
+namespace gameplay {
 StatusBarViewModel::StatusBarViewModel(const UseCase &useCase)
     : useCase_(useCase), healthBarWindow_(std::make_unique<TuiWindowState>(
                              HEALTH_BAR_TITLE, Vector2D<int>(0, 0),
@@ -72,3 +73,4 @@ void StatusBarViewModel::refreshTimer() {
 
   timerWindow_->setTextContent({tuiString});
 }
+} // namespace gameplay

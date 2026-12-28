@@ -10,6 +10,7 @@ const Vector2D<double> GRAVITY(0.0, 9.81);
 const double AIR_RESISTANCE_VELOCITY_MULTIPLIER = 0.995;
 } // namespace
 
+namespace gameplay {
 ElasticBody::ElasticBody(const MapState &mapState, double collisionCoefficient,
                          const Vector2D<double> &spawnPoint,
                          const Vector2D<double> &initialVelocity)
@@ -68,3 +69,4 @@ void ElasticBody::setVelocity(const Vector2D<double> &velocity) {
 const Vector2D<double> &ElasticBody::position() const { return pos_; }
 
 const Vector2D<double> &ElasticBody::velocity() const { return vel_; }
+} // namespace gameplay

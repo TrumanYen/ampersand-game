@@ -2,6 +2,7 @@
 
 #include <toolkit/core/domain/vector2d.h>
 
+namespace gameplay {
 class MapState;
 
 class ElasticBody {
@@ -30,3 +31,4 @@ private:
   Vector2D<double> vel_;
   Vector2D<double> accel_;
 };
+} // namespace gameplay

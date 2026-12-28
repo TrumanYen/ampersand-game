@@ -5,6 +5,7 @@
 #include <toolkit/core/domain/vector2d_fwd.h>
 #include <vector>
 
+namespace gameplay {
 class Ampersand;
 class EnemyPilot;
 class GameState;
@@ -39,3 +40,4 @@ private:
   std::unique_ptr<ShrapnelManager> shrapnelManager_;
   std::unique_ptr<GameState> gameState_;
 };
+} // namespace gameplay

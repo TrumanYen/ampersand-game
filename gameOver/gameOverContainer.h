@@ -3,6 +3,8 @@
 #include <memory>
 
 class NcursesStyleManager;
+
+namespace game_over {
 class GameOverViewModel;
 class GameOverTui;
 
@@ -17,3 +19,4 @@ private:
   std::unique_ptr<GameOverViewModel> viewModel_;
   std::unique_ptr<GameOverTui> tui_;
 };
+} // namespace game_over

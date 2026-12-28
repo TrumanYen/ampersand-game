@@ -4,6 +4,8 @@
 #include <toolkit/core/domain/vector2d_fwd.h>
 
 class TuiWindowState;
+
+namespace gameplay {
 class UseCase;
 
 class StatusBarViewModel {
@@ -24,3 +26,4 @@ private:
   std::unique_ptr<TuiWindowState> timerWindow_;
   double percentHealthLastChecked_;
 };
+} // namespace gameplay

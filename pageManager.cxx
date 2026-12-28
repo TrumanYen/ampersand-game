@@ -20,11 +20,11 @@ PageManager::PageManager() {
 PageManager::~PageManager() { endwin(); }
 
 void PageManager::run() {
-  AmpersandGameContainer gameContainer(*styles_);
+  gameplay::AmpersandGameContainer gameContainer(*styles_);
   gameContainer.presenter().run();
-  const UseCase &useCase = gameContainer.useCase();
-  if (useCase.gameStatus() == GameStatus::Ded) {
-    GameOverContainer gameOverContainer(*styles_);
+  const gameplay::UseCase &useCase = gameContainer.useCase();
+  if (useCase.gameStatus() == gameplay::GameStatus::Ded) {
+    game_over::GameOverContainer gameOverContainer(*styles_);
     gameOverContainer.presenter().run();
   }
 }

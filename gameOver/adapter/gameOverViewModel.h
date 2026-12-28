@@ -4,6 +4,7 @@
 
 class TuiWindowState;
 
+namespace game_over {
 class GameOverViewModel {
 public:
   GameOverViewModel();
@@ -15,3 +16,4 @@ public:
 private:
   std::unique_ptr<TuiWindowState> windowState_;
 };
+} // namespace game_over

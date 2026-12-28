@@ -1,9 +1,10 @@
 #include <gameOver/external/gameOverTui.h>
 
-#include <toolkit/tui/external/windowTui.h>
 #include <gameOver/adapter/gameOverViewModel.h>
 #include <ncurses.h>
+#include <toolkit/tui/external/windowTui.h>
 
+namespace game_over {
 GameOverTui::GameOverTui(NcursesStyleManager &styles,
                          GameOverViewModel &viewModel)
     : styles_(styles), viewModel_(viewModel),
@@ -25,3 +26,4 @@ void GameOverTui::run() {
   }
   windowTui_->stop();
 }
+} // namespace game_over

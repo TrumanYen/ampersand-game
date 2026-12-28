@@ -6,6 +6,7 @@ const double MAP_HEIGHT_M_INITIAL_DEFAULT = 5.6; // roughly 16:9 ratio
 
 } // namespace
 
+namespace gameplay {
 MapState::MapState()
     : maxX_(MAP_WIDTH_M), maxY_(MAP_HEIGHT_M_INITIAL_DEFAULT),
       floorDisplacementSinceLastFrame_(0.0), floorVelocity_(0.0) {}
@@ -37,3 +38,4 @@ Vector2D<double> MapState::topLeft() const {
 Vector2D<double> MapState::topRight() const {
   return Vector2D<double>(maxX_, 0.0);
 }
+} // namespace gameplay
