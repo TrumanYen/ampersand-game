@@ -8,15 +8,19 @@ WindowTui::WindowTui(const TuiWindowState &windowState,
     : windowState_(windowState), styles_(styles),
       dimensions_(windowState.dimensions()),
       startLocation_(windowState.topLeftCorner()) {
-  window_ = newwin(0, 0, 0, 0);
+  window_ =
+      newwin(dimensions_.y, dimensions_.x, startLocation_.y, startLocation_.x);
 }
 
 WindowTui::~WindowTui() = default;
 
 void WindowTui::refresh() {
   werase(window_);
-  mvwin(window_, startLocation_.y, startLocation_.x);
+  // Note: very important to resize before moving, because on the first refresh,
+  // the window is fullscreen.  Moving it anywhere but 0,0 causes it to fail, as
+  // it would go out of bounds.
   wresize(window_, dimensions_.y, dimensions_.x);
+  mvwin(window_, startLocation_.y, startLocation_.x);
   box(window_, 0, 0);
   mvwprintw(window_, windowState_.title().location().y,
             windowState_.title().location().x, "%s",

@@ -2,6 +2,7 @@
 
 #include <format>
 #include <gameOver/useCase/useCase.h>
+#include <toolkit/core/domain/vector2d.h>
 #include <toolkit/tui/adapter/tuiString.h>
 #include <toolkit/tui/adapter/tuiWindowState.h>
 #include <vector>
@@ -43,4 +44,10 @@ bool GameOverViewModel::shouldContinue() const {
   return useCase_.shouldContinue();
 }
 void GameOverViewModel::quit() { useCase_.quit(); }
+
+void GameOverViewModel::updateTerminalDimensions(
+    const Vector2D<int> &dimensions) {
+  Vector2D<int> topLeftCorner = (dimensions - windowState_->dimensions()) / 2;
+  windowState_->setTopLeftCorner(topLeftCorner);
+}
 } // namespace game_over

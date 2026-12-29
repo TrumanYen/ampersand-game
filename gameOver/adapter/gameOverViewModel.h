@@ -1,6 +1,7 @@
 #pragma once
 
 #include <memory>
+#include <toolkit/core/domain/vector2d_fwd.h>
 
 class TuiWindowState;
 
@@ -17,6 +18,7 @@ public:
   bool shouldContinue() const;
 
   void quit();
+  void updateTerminalDimensions(const Vector2D<int> &dimensions);
 
 private:
   UseCase &useCase_;

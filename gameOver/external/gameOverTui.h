@@ -15,6 +15,9 @@ public:
   void run();
 
 private:
+  void waitForAndHandleKeyPress();
+
+private:
   NcursesStyleManager &styles_;
   GameOverViewModel &viewModel_;
   std::unique_ptr<WindowTui> windowTui_;
