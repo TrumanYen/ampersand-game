@@ -1,9 +1,10 @@
+#include <toolkit/tui/adapter/i_tuiWindow.h>
 #include <toolkit/tui/adapter/tuiCell.h>
-#include <toolkit/tui/adapter/tuiWindowState.h>
+#include <toolkit/tui/adapter/tuiString.h>
 #include <toolkit/tui/external/ncursesStyleManager.h>
 #include <toolkit/tui/external/windowTui.h>
 
-WindowTui::WindowTui(const TuiWindowState &windowState,
+WindowTui::WindowTui(const I_TuiWindow &windowState,
                      NcursesStyleManager &styles)
     : windowState_(windowState), styles_(styles),
       dimensions_(windowState.dimensions()),

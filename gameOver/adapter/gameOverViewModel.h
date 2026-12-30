@@ -3,7 +3,8 @@
 #include <memory>
 #include <toolkit/core/domain/vector2d_fwd.h>
 
-class TuiWindowState;
+class ResizingTuiWindow;
+class I_TuiWindow;
 
 namespace game_over {
 class UseCase;
@@ -13,8 +14,7 @@ public:
   GameOverViewModel(UseCase &useCase);
   ~GameOverViewModel();
 
-  const TuiWindowState &windowState() const;
-  // TODO: add update window dimensions function and center the window
+  const I_TuiWindow &windowState() const;
   bool shouldContinue() const;
 
   void quit();
@@ -22,6 +22,6 @@ public:
 
 private:
   UseCase &useCase_;
-  std::unique_ptr<TuiWindowState> windowState_;
+  std::unique_ptr<ResizingTuiWindow> windowState_;
 };
 } // namespace game_over

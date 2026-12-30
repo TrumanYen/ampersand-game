@@ -4,6 +4,7 @@
 #include <toolkit/core/domain/vector2d_fwd.h>
 
 class TuiWindowState;
+class I_TuiWindow;
 
 namespace gameplay {
 class UseCase;
@@ -13,8 +14,8 @@ public:
   StatusBarViewModel(const UseCase &useCase);
   ~StatusBarViewModel();
 
-  const TuiWindowState &currentHealthBarWindow() const;
-  const TuiWindowState &timerWindow() const;
+  const I_TuiWindow &currentHealthBarWindow() const;
+  const I_TuiWindow &timerWindow() const;
 
   void dimensionsChanged(const Vector2D<int> &newDimensions);
   void refreshHealthLevel();

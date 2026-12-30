@@ -38,6 +38,7 @@ target_sources(${ExeName} PRIVATE
   gameplay/domain/elasticBodyRegistry.cxx
   gameplay/domain/collisionSimulator.cxx
   toolkit/core/external/logger.cxx
+  toolkit/tui/adapter/resizingTuiWindow.cxx
   toolkit/tui/adapter/tuiWindowState.cxx
   toolkit/tui/adapter/tuiString.cxx
   toolkit/tui/external/windowTui.cxx

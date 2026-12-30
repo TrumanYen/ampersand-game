@@ -29,11 +29,11 @@ StatusBarViewModel::StatusBarViewModel(const UseCase &useCase)
 
 StatusBarViewModel::~StatusBarViewModel() = default;
 
-const TuiWindowState &StatusBarViewModel::currentHealthBarWindow() const {
+const I_TuiWindow &StatusBarViewModel::currentHealthBarWindow() const {
   return *healthBarWindow_;
 }
 
-const TuiWindowState &StatusBarViewModel::timerWindow() const {
+const I_TuiWindow &StatusBarViewModel::timerWindow() const {
   return *timerWindow_;
 }
 
