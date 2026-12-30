@@ -46,5 +46,9 @@ void TuiWindowState::setDimensions(const Vector2D<int> &dimensions) {
 }
 
 Vector2D<int> TuiWindowState::centeredTitlePosition(std::string_view title) {
+  if (title.length() >= dimensions_.x) {
+    return Vector2D<int>(0, 0);
+  }
+
   return Vector2D<int>(static_cast<int>(dimensions_.x - title.length()) / 2, 0);
 }
