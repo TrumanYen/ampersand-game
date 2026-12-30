@@ -1,24 +1,25 @@
 #pragma once
 
-#include <toolkit/tui/adapter/tuiString.h>
 #include <string>
 #include <toolkit/core/domain/vector2d.h>
+#include <toolkit/tui/adapter/i_tuiWindow.h>
+#include <toolkit/tui/adapter/tuiString.h>
 #include <vector>
 
 struct TuiCell;
 
-class TuiWindowState {
+class TuiWindowState : public I_TuiWindow {
 public:
   TuiWindowState(const std::string &title, const Vector2D<int> &topLeftCorner,
                  const Vector2D<int> &dimensions);
 
   ~TuiWindowState();
 
-  const std::vector<TuiCell> &cells() const;
-  const std::vector<TuiString> &textContent() const;
-  const Vector2D<int> &topLeftCorner() const;
-  const Vector2D<int> &dimensions() const;
-  const TuiString &title() const;
+  const std::vector<TuiCell> &cells() const override;
+  const std::vector<TuiString> &textContent() const override;
+  const Vector2D<int> &topLeftCorner() const override;
+  const Vector2D<int> &dimensions() const override;
+  const TuiString &title() const override;
 
   void setCells(const std::vector<TuiCell> &cells);
   void setTextContent(const std::vector<TuiString> &text);
