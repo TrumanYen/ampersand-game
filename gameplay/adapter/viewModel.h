@@ -7,6 +7,8 @@
 
 struct TuiCell;
 enum class TuiColor;
+class TuiWindowState;
+class I_TuiWindow;
 
 namespace gameplay {
 class Ampersand;
@@ -20,7 +22,7 @@ public:
 
   ~ViewModel();
 
-  std::vector<TuiCell> cellsToRender() const;
+  const I_TuiWindow &mainWindow() const;
   const StatusBarViewModel &statusBarViewModel() const;
   bool shouldContinueRunning() const;
 
@@ -30,6 +32,7 @@ public:
   void quit();
 
 private:
+  std::vector<TuiCell> cellsToRender() const;
   Vector2D<int>
   scaleFromMapSpaceToTerminalCoords(const Vector2D<double> &locMapSpace) const;
   void addRenderableCellsForAmpersand(const Ampersand &ampersand,
@@ -46,5 +49,6 @@ private:
 
   UseCase &useCase_;
   std::unique_ptr<StatusBarViewModel> statusBarViewModel_;
+  std::unique_ptr<TuiWindowState> mainWindow_;
 };
 } // namespace gameplay

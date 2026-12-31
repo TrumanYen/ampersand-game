@@ -22,7 +22,9 @@ void WindowTui::refresh() {
   // it would go out of bounds.
   wresize(window_, dimensions_.y, dimensions_.x);
   mvwin(window_, startLocation_.y, startLocation_.x);
-  box(window_, 0, 0);
+  if (windowState_.drawBorders()) {
+    box(window_, 0, 0);
+  }
   mvwprintw(window_, windowState_.title().location().y,
             windowState_.title().location().x, "%s",
             windowState_.title().string());

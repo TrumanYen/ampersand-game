@@ -11,7 +11,7 @@ class UseCase;
 
 class StatusBarViewModel {
 public:
-  StatusBarViewModel(const UseCase &useCase);
+  StatusBarViewModel(const UseCase &useCase, int height);
   ~StatusBarViewModel();
 
   const I_TuiWindow &currentHealthBarWindow() const;
@@ -23,6 +23,7 @@ public:
 
 private:
   const UseCase &useCase_;
+  const int height_;
   std::unique_ptr<TuiWindowState> healthBarWindow_;
   std::unique_ptr<TuiWindowState> timerWindow_;
   double percentHealthLastChecked_;

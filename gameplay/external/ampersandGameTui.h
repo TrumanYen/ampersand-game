@@ -24,6 +24,7 @@ private:
   ViewModel &viewModel_;
   int lastCharReadFromBuffer_;
 
+  std::unique_ptr<WindowTui> mainWindow_;
   std::unique_ptr<WindowTui> healthBar_;
   std::unique_ptr<WindowTui> timerTui_;
   NcursesStyleManager &styles_;

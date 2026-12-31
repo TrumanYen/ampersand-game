@@ -15,4 +15,5 @@ public:
   virtual const Vector2D<int> &topLeftCorner() const = 0;
   virtual const Vector2D<int> &dimensions() const = 0;
   virtual const TuiString &title() const = 0;
+  virtual bool drawBorders() const = 0;
 };

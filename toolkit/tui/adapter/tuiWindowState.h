@@ -11,7 +11,7 @@ struct TuiCell;
 class TuiWindowState : public I_TuiWindow {
 public:
   TuiWindowState(const std::string &title, const Vector2D<int> &topLeftCorner,
-                 const Vector2D<int> &dimensions);
+                 const Vector2D<int> &dimensions, bool drawBorders = true);
 
   ~TuiWindowState();
 
@@ -20,6 +20,7 @@ public:
   const Vector2D<int> &topLeftCorner() const override;
   const Vector2D<int> &dimensions() const override;
   const TuiString &title() const override;
+  bool drawBorders() const override;
 
   void setCells(const std::vector<TuiCell> &cells);
   void setTextContent(const std::vector<TuiString> &text);
@@ -35,4 +36,5 @@ private:
   Vector2D<int> topLeftCorner_;
   Vector2D<int> dimensions_;
   TuiString title_;
+  bool drawBorders_;
 };

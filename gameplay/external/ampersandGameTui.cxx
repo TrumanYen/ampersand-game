@@ -20,6 +20,7 @@ AmpersandGameTui::AmpersandGameTui(ViewModel &viewModel,
                                    NcursesStyleManager &styles)
     : viewModel_(viewModel), styles_(styles) {
   nodelay(stdscr, TRUE);
+  mainWindow_ = std::make_unique<WindowTui>(viewModel_.mainWindow(), styles_);
   healthBar_ = std::make_unique<WindowTui>(
       viewModel_.statusBarViewModel().currentHealthBarWindow(), styles_);
   timerTui_ = std::make_unique<WindowTui>(
@@ -44,13 +45,8 @@ void AmpersandGameTui::run() {
     framesSinceLastProcessedKeypresses++;
     viewModel_.incrementTimeMs(FRAME_PERIOD_MS);
     erase();
-
-    for (const TuiCell &cell : viewModel_.cellsToRender()) {
-      mvaddch(cell.location.y, cell.location.x,
-              cell.character | styles_.styleWithColor(cell.color));
-    }
-
-    wnoutrefresh(stdscr);
+    refresh();
+    mainWindow_->refresh();
     healthBar_->refresh();
     timerTui_->refresh();
     doupdate();
@@ -58,6 +54,7 @@ void AmpersandGameTui::run() {
     std::this_thread::sleep_for(std::chrono::milliseconds(FRAME_PERIOD_MS));
   }
 
+  mainWindow_->stop();
   healthBar_->stop();
   timerTui_->stop();
   erase();

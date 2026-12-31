@@ -8,7 +8,6 @@ namespace {
 const int HORIZONTAL_GAP = 1;
 const int V_PADDING_CELLS = 0;
 const int H_PADDING_CELLS = 0;
-const int STATUS_BAR_HEIGHT = 3;
 
 const std::string HEALTH_BAR_TITLE = "HEALTH";
 const TuiColor HEALTH_COLOR = TuiColor::BlackOnYellow;
@@ -18,13 +17,13 @@ const int TIMER_WINDOW_WIDTH = 7;
 } // namespace
 
 namespace gameplay {
-StatusBarViewModel::StatusBarViewModel(const UseCase &useCase)
-    : useCase_(useCase), healthBarWindow_(std::make_unique<TuiWindowState>(
-                             HEALTH_BAR_TITLE, Vector2D<int>(0, 0),
-                             Vector2D<int>(0, STATUS_BAR_HEIGHT))),
+StatusBarViewModel::StatusBarViewModel(const UseCase &useCase, int height)
+    : useCase_(useCase), height_(height),
+      healthBarWindow_(std::make_unique<TuiWindowState>(
+          HEALTH_BAR_TITLE, Vector2D<int>(0, 0), Vector2D<int>(0, height_))),
       timerWindow_(std::make_unique<TuiWindowState>(
           TIMER_TITLE, Vector2D<int>(0, 0),
-          Vector2D<int>(TIMER_WINDOW_WIDTH, STATUS_BAR_HEIGHT))),
+          Vector2D<int>(TIMER_WINDOW_WIDTH, height_))),
       percentHealthLastChecked_(-1.0) {}
 
 StatusBarViewModel::~StatusBarViewModel() = default;
@@ -42,8 +41,7 @@ void StatusBarViewModel::dimensionsChanged(const Vector2D<int> &newDimensions) {
       Vector2D<int>(H_PADDING_CELLS, V_PADDING_CELLS));
   int healthBarWidth = newDimensions.x - (H_PADDING_CELLS + TIMER_WINDOW_WIDTH +
                                           HORIZONTAL_GAP + H_PADDING_CELLS);
-  healthBarWindow_->setDimensions(
-      Vector2D<int>(healthBarWidth, STATUS_BAR_HEIGHT));
+  healthBarWindow_->setDimensions(Vector2D<int>(healthBarWidth, height_));
   refreshHealthLevel();
 
   timerWindow_->setTopLeftCorner(Vector2D<int>(

@@ -8,9 +8,11 @@ const TuiColor DEFAULT_TITLE_COLOR = TuiColor::White;
 
 TuiWindowState::TuiWindowState(const std::string &title,
                                const Vector2D<int> &topLeftCorner,
-                               const Vector2D<int> &dimensions)
+                               const Vector2D<int> &dimensions,
+                               bool drawBorders)
     : topLeftCorner_(topLeftCorner), dimensions_(dimensions),
-      title_(title, DEFAULT_TITLE_COLOR, centeredTitlePosition(title)) {}
+      title_(title, DEFAULT_TITLE_COLOR, centeredTitlePosition(title)),
+      drawBorders_(drawBorders) {}
 
 TuiWindowState::~TuiWindowState() = default;
 
@@ -21,6 +23,8 @@ const std::vector<TuiString> &TuiWindowState::textContent() const {
 }
 
 const TuiString &TuiWindowState::title() const { return title_; }
+
+bool TuiWindowState::drawBorders() const { return drawBorders_; }
 
 const Vector2D<int> &TuiWindowState::topLeftCorner() const {
   return topLeftCorner_;

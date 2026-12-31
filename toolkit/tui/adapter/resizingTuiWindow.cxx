@@ -10,9 +10,10 @@ const int PADDING = 2; // one cell on each side for borders
 } // namespace
 
 ResizingTuiWindow::ResizingTuiWindow(const std::string &title,
-                                     const Vector2D<int> &topLeftCorner)
+                                     const Vector2D<int> &topLeftCorner,
+                                     bool drawBorders)
     : underlyingWindowState_(std::make_unique<TuiWindowState>(
-          title, topLeftCorner, DEFAULT_INITIAL_DIMENSIONS)) {}
+          title, topLeftCorner, DEFAULT_INITIAL_DIMENSIONS, drawBorders)) {}
 
 ResizingTuiWindow::~ResizingTuiWindow() = default;
 
@@ -34,6 +35,10 @@ const Vector2D<int> &ResizingTuiWindow::dimensions() const {
 
 const TuiString &ResizingTuiWindow::title() const {
   return underlyingWindowState_->title();
+}
+
+bool ResizingTuiWindow::drawBorders() const {
+  return underlyingWindowState_->drawBorders();
 }
 
 void ResizingTuiWindow::setCells(const std::vector<TuiCell> &cells) {
