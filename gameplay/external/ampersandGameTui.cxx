@@ -45,7 +45,7 @@ void AmpersandGameTui::run() {
     framesSinceLastProcessedKeypresses++;
     viewModel_.incrementTimeMs(FRAME_PERIOD_MS);
     erase();
-    refresh();
+    wnoutrefresh(stdscr);
     mainWindow_->refresh();
     healthBar_->refresh();
     timerTui_->refresh();
