@@ -5,7 +5,6 @@
 #include <toolkit/tui/adapter/tuiWindowState.h>
 
 namespace {
-const Vector2D<int> DEFAULT_INITIAL_DIMENSIONS(1, 1);
 const int PADDING = 2; // one cell on each side for borders
 } // namespace
 
@@ -13,7 +12,8 @@ ResizingTuiWindow::ResizingTuiWindow(const std::string &title,
                                      const Vector2D<int> &topLeftCorner,
                                      bool drawBorders)
     : underlyingWindowState_(std::make_unique<TuiWindowState>(
-          title, topLeftCorner, DEFAULT_INITIAL_DIMENSIONS, drawBorders)) {}
+          title, topLeftCorner,
+          Vector2D<int>(title.length() + PADDING, PADDING), drawBorders)) {}
 
 ResizingTuiWindow::~ResizingTuiWindow() = default;
 
