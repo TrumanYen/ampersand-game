@@ -3,6 +3,7 @@
 #include <chrono>
 #include <gameplay/adapter/statusBarViewModel.h>
 #include <gameplay/adapter/viewModel.h>
+#include <gameplay/external/keypressHandler.h>
 #include <gameplay/useCase/thrusterState.h>
 #include <thread>
 #include <toolkit/tui/external/ncursesStyleManager.h>
@@ -11,14 +12,14 @@
 namespace {
 const int TARGET_FPS = 60;
 const int FRAME_PERIOD_MS = 1000 / TARGET_FPS;
-const int TARGET_KEYPRESS_CAPTURE_FREQ = 10;
-const int FRAMES_PER_KEYPRESS_READ = TARGET_FPS / TARGET_KEYPRESS_CAPTURE_FREQ;
 } // namespace
 
 namespace gameplay {
 AmpersandGameTui::AmpersandGameTui(ViewModel &viewModel,
-                                   NcursesStyleManager &styles)
-    : viewModel_(viewModel), styles_(styles) {
+                                   NcursesStyleManager &styles,
+                                   KeypressHandler &keypressHandler)
+    : viewModel_(viewModel), styles_(styles),
+      keypressHandler_(keypressHandler) {
   nodelay(stdscr, TRUE);
   mainWindow_ = std::make_unique<WindowTui>(viewModel_.mainWindow(), styles_);
   healthBar_ = std::make_unique<WindowTui>(
@@ -31,18 +32,9 @@ AmpersandGameTui::~AmpersandGameTui() = default;
 
 void AmpersandGameTui::run() {
   viewModel_.updateTerminalDimensions(COLS, LINES);
-  int framesSinceLastProcessedKeypresses = 0;
 
   while (viewModel_.shouldContinueRunning()) {
-    // Should switch over to actually measuring key pressed and release events,
-    // because this logic relies on the OS's key repeat rate being faster than
-    // the FPS. This is why we're only processing keypresses every 6 frames
-    if (framesSinceLastProcessedKeypresses >= FRAMES_PER_KEYPRESS_READ) {
-      handleKeyPresses();
-      framesSinceLastProcessedKeypresses = 0;
-    } else {
-    }
-    framesSinceLastProcessedKeypresses++;
+    keypressHandler_.readKeypresses();
     viewModel_.incrementTimeMs(FRAME_PERIOD_MS);
     erase();
     wnoutrefresh(stdscr);
@@ -59,34 +51,5 @@ void AmpersandGameTui::run() {
   timerTui_->stop();
   erase();
   refresh();
-}
-void AmpersandGameTui::handleKeyPresses() {
-  // There may be many read from the buffer.  We should process all of them.
-  ThrusterState commandedThrusterState = ThrusterState::Off;
-  do {
-    lastCharReadFromBuffer_ = getch();
-    switch (lastCharReadFromBuffer_) {
-    case 'h':
-      commandedThrusterState = ThrusterState::Left;
-      break;
-    case 'l':
-      commandedThrusterState = ThrusterState::Right;
-      break;
-    case 'j':
-      commandedThrusterState = ThrusterState::Down;
-      break;
-    case 'k':
-      commandedThrusterState = ThrusterState::Up;
-      break;
-    case 'q':
-      viewModel_.quit();
-      break;
-    case KEY_RESIZE:
-      viewModel_.updateTerminalDimensions(COLS, LINES);
-    default:
-      break;
-    }
-  } while (lastCharReadFromBuffer_ != ERR);
-  viewModel_.setThrusterState(commandedThrusterState);
 }
 } // namespace gameplay

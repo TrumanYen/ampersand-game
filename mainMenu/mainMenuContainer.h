@@ -4,8 +4,8 @@
 
 class NcursesStyleManager;
 
-namespace gameplay {
-class UseCase;
+namespace settings {
+class Settings;
 }
 
 namespace main_menu {
@@ -15,7 +15,7 @@ class Tui;
 
 class MainMenuContainer {
 public:
-  MainMenuContainer(NcursesStyleManager &styles);
+  MainMenuContainer(NcursesStyleManager &styles, settings::Settings &settings);
   ~MainMenuContainer();
 
   Tui &presenter();

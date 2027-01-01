@@ -5,8 +5,9 @@
 #include <mainMenu/useCase/useCase.h>
 
 namespace main_menu {
-MainMenuContainer::MainMenuContainer(NcursesStyleManager &styles)
-    : useCase_(std::make_unique<UseCase>()),
+MainMenuContainer::MainMenuContainer(NcursesStyleManager &styles,
+                                     settings::Settings &settings)
+    : useCase_(std::make_unique<UseCase>(settings)),
       viewModel_(std::make_unique<ViewModel>(*useCase_)),
       tui_(std::make_unique<Tui>(styles, *viewModel_)) {}
 

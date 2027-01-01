@@ -1,3 +1,4 @@
+#include <chrono>
 #include <mainMenu/external/tui.h>
 
 #include <mainMenu/adapter/viewModel.h>
@@ -34,7 +35,7 @@ void Tui::waitForAndHandleKeyPress() {
     viewModel_.quit();
     break;
   case ' ':
-    viewModel_.startGame();
+    viewModel_.registerKeypress(std::chrono::system_clock::now());
   case KEY_RESIZE:
     viewModel_.updateTerminalDimensions(Vector2D<int>(COLS, LINES));
     break;

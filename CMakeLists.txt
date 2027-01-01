@@ -25,6 +25,7 @@ target_sources(${ExeName} PRIVATE
   gameOver/adapter/gameOverViewModel.cxx
   gameOver/useCase/useCase.cxx
   gameplay/external/ampersandGameTui.cxx
+  gameplay/external/keypressHandler.cxx
   gameplay/adapter/statusBarViewModel.cxx
   gameplay/adapter/viewModel.cxx
   gameplay/useCase/useCase.cxx
@@ -39,8 +40,10 @@ target_sources(${ExeName} PRIVATE
   gameplay/domain/collisionSimulator.cxx
   mainMenu/adapter/viewModel.cxx
   mainMenu/useCase/useCase.cxx
+  mainMenu/useCase/keypressCalibrator.cxx
   mainMenu/external/tui.cxx
   mainMenu/mainMenuContainer.cxx
+  settings/domain/settings.cxx
   toolkit/core/external/logger.cxx
   toolkit/tui/adapter/resizingTuiWindow.cxx
   toolkit/tui/adapter/tuiWindowState.cxx

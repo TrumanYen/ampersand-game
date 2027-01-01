@@ -10,6 +10,7 @@
 #include <mainMenu/mainMenuContainer.h>
 #include <mainMenu/useCase/useCase.h>
 #include <ncurses.h>
+#include <settings/domain/settings.h>
 #include <toolkit/tui/external/ncursesStyleManager.h>
 
 PageManager::PageManager() {
@@ -23,13 +24,14 @@ PageManager::PageManager() {
 PageManager::~PageManager() { endwin(); }
 
 void PageManager::run() {
-  main_menu::MainMenuContainer mainMenuContainer(*styles_);
+  settings::Settings settings;
+  main_menu::MainMenuContainer mainMenuContainer(*styles_, settings);
 
   mainMenuContainer.presenter().run();
   if (mainMenuContainer.useCase().menuState() == main_menu::MenuState::Quit) {
     return;
   }
-  gameplay::AmpersandGameContainer gameContainer(*styles_);
+  gameplay::AmpersandGameContainer gameContainer(*styles_, settings);
   gameContainer.presenter().run();
   game_over::GameOverContainer gameOverContainer(*styles_,
                                                  gameContainer.useCase());
