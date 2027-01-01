@@ -1,6 +1,7 @@
 #pragma once
 
 #include <chrono>
+#include <optional>
 #include <vector>
 
 namespace settings {
@@ -19,9 +20,12 @@ public:
   bool isComplete() const;
 
 private:
+  void clearUntilLastKeypressIfCooldownElapsed();
+
+private:
   settings::Settings &settings_;
-  std::vector<std::chrono::time_point<std::chrono::system_clock>>
-      keypressTimestamps_;
+  std::vector<std::chrono::system_clock::time_point> keypressTimestamps_;
   bool isComplete_;
+  std::optional<std::chrono::system_clock::time_point> cooldownPeriodEnd_;
 };
 } // namespace main_menu
