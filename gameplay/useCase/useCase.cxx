@@ -76,6 +76,6 @@ void UseCase::incrementTime(double timeSeconds) {
     gameState_->inflictDamage(COLLISION_VEL_TO_DAMAGE_PERCENT_SCALE *
                               domain_.approachVelocityOfBodies());
   }
-  gameState_->refreshTimeSinceStart();
+  gameState_->incrementTime(static_cast<int>(1000.0 * timeSeconds));
 }
 } // namespace gameplay

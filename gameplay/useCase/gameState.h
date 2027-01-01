@@ -19,13 +19,12 @@ public:
   GameStatus status() const;
 
   void inflictDamage(double percentHealthDamage);
-  void refreshTimeSinceStart();
+  void incrementTime(int timeMs);
   void quit();
 
 private:
   double remainingHealthPercent_;
   std::chrono::system_clock::duration timeSinceGameStart_;
   GameStatus status_;
-  std::chrono::time_point<std::chrono::system_clock> gameStartTime_;
 };
 } // namespace gameplay

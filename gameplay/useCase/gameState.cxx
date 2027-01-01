@@ -1,10 +1,10 @@
+#include <chrono>
 #include <gameplay/useCase/gameState.h>
 
 namespace gameplay {
 GameState::GameState(double initialHealthPercent)
     : remainingHealthPercent_(initialHealthPercent), timeSinceGameStart_(0),
-      status_(GameStatus::Alive),
-      gameStartTime_(std::chrono::system_clock::now()) {}
+      status_(GameStatus::Alive) {}
 
 GameState::~GameState() = default;
 
@@ -26,9 +26,9 @@ void GameState::inflictDamage(double percentHealthDamage) {
   }
 }
 
-void GameState::refreshTimeSinceStart() {
+void GameState::incrementTime(int timeMs) {
   if (status_ == GameStatus::Alive) {
-    timeSinceGameStart_ = std::chrono::system_clock::now() - gameStartTime_;
+    timeSinceGameStart_ += std::chrono::milliseconds(timeMs);
   }
 }
 
