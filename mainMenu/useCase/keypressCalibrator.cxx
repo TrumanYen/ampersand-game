@@ -5,7 +5,8 @@
 
 namespace {
 const size_t NUM_REQUIRED_KEYPRESSES = 5;
-}
+const float REPEAT_PERIOD_LENIENCY_MULTIPLIER = 1.2;
+} // namespace
 
 namespace main_menu {
 KeypressCalibrator::KeypressCalibrator(settings::Settings &settings)
@@ -26,7 +27,7 @@ void KeypressCalibrator::registerKeypress(
     settings::KeyboardCalibration results = {
         std::chrono::duration_cast<std::chrono::milliseconds>(repeatDelay),
         std::chrono::duration_cast<std::chrono::milliseconds>(
-            averageRepeatPeriod)};
+            averageRepeatPeriod * REPEAT_PERIOD_LENIENCY_MULTIPLIER)};
     settings_.setKeyboardCalibration(results);
     isComplete_ = true;
   }
