@@ -44,11 +44,13 @@ bool ResizingTuiWindow::drawBorders() const {
 void ResizingTuiWindow::setCells(const std::vector<TuiCell> &cells) {
   Vector2D<int> updatedDimensions = underlyingWindowState_->dimensions();
   for (const TuiCell &cell : cells) {
-    if (cell.location.x > underlyingWindowState_->dimensions().x) {
-      updatedDimensions.x = cell.location.x + PADDING;
+    int minWidthForCell = cell.location.x + PADDING;
+    if (minWidthForCell > updatedDimensions.x) {
+      updatedDimensions.x = minWidthForCell;
     }
-    if (cell.location.y > underlyingWindowState_->dimensions().y) {
-      updatedDimensions.y = cell.location.y + PADDING;
+    int minHeightForCell = cell.location.y + PADDING;
+    if (minHeightForCell > updatedDimensions.y) {
+      updatedDimensions.y = minHeightForCell;
     }
   }
   underlyingWindowState_->setDimensions(updatedDimensions);
@@ -61,11 +63,13 @@ void ResizingTuiWindow::setTextContent(const std::vector<TuiString> &text) {
     Vector2D<int> stringEndLocation = string.location();
     stringEndLocation.x += (static_cast<int>(string.stringView().length()) - 1);
 
-    if (stringEndLocation.x > underlyingWindowState_->dimensions().x) {
-      updatedDimensions.x = stringEndLocation.x + PADDING;
+    int minWidthForString = stringEndLocation.x + PADDING;
+    if (minWidthForString > updatedDimensions.x) {
+      updatedDimensions.x = minWidthForString;
     }
-    if (stringEndLocation.y > underlyingWindowState_->dimensions().y) {
-      updatedDimensions.y = stringEndLocation.y + PADDING;
+    int minHeightForString = stringEndLocation.y + PADDING;
+    if (minHeightForString > updatedDimensions.y) {
+      updatedDimensions.y = minHeightForString;
     }
   }
   underlyingWindowState_->setDimensions(updatedDimensions);
